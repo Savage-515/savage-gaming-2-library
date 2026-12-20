@@ -3,12 +3,319 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Savage Gaming video rules">
   <title>Savage Gaming 2 Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5f1;
+      --card: #ffffff;
+      --ink: #241d1e;
+      --muted: #6a5c5d;
+      --red: #b20d39;
+      --red-soft: #f8e8ed;
+      --line: #e8d9d8;
+      --shadow: 0 10px 30px rgba(73, 28, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--red); }
+    a:focus-visible { outline: 3px solid #e8a7b8; outline-offset: 3px; }
+
+    .page {
+      width: min(960px, calc(100% - 32px));
+      margin-inline: auto;
+      padding: 42px 0 64px;
+    }
+
+    .site-header {
+      padding: 8px 0 26px;
+      border-bottom: 3px solid var(--red);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .rule-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 28px;
+    }
+
+    .rule-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 7px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--red);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .rule-nav a:hover { background: var(--red-soft); }
+
+    .rule-card {
+      margin: 22px 0;
+      padding: clamp(20px, 4vw, 32px);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--red);
+      border-radius: 15px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+
+    .rule-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.3;
+    }
+
+    .number {
+      display: inline-grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    ol {
+      margin: 10px 0 18px;
+      padding-inline-start: 1.5rem;
+    }
+
+    li { padding-inline-start: 3px; margin: 6px 0; }
+
+    .reference {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .page { width: min(100% - 22px, 960px); padding-top: 26px; }
+      .rule-nav { justify-content: flex-start; }
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Savage Gaming video rules">
+  <title>Savage Gaming 2 Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5f1;
+      --card: #ffffff;
+      --ink: #241d1e;
+      --muted: #6a5c5d;
+      --red: #b20d39;
+      --red-soft: #f8e8ed;
+      --line: #e8d9d8;
+      --shadow: 0 10px 30px rgba(73, 28, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--red); }
+    a:focus-visible { outline: 3px solid #e8a7b8; outline-offset: 3px; }
+
+    .page {
+      width: min(960px, calc(100% - 32px));
+      margin-inline: auto;
+      padding: 42px 0 64px;
+    }
+
+    .site-header {
+      padding: 8px 0 26px;
+      border-bottom: 3px solid var(--red);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .rule-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 28px;
+    }
+
+    .rule-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 7px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--red);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .rule-nav a:hover { background: var(--red-soft); }
+
+    .rule-card {
+      margin: 22px 0;
+      padding: clamp(20px, 4vw, 32px);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--red);
+      border-radius: 15px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 18px;
+    }
+
+    .rule-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.3;
+    }
+
+    .number {
+      display: inline-grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    ol {
+      margin: 10px 0 18px;
+      padding-inline-start: 1.5rem;
+    }
+
+    li { padding-inline-start: 3px; margin: 6px 0; }
+
+    .reference {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .page { width: min(100% - 22px, 960px); padding-top: 26px; }
+      .rule-nav { justify-content: flex-start; }
+      .rule-nav a { font-size: 0.86rem; padding-inline: 11px; }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Savage Gaming 2 Library</h1>
-    <p>Content is being written.</p>
+  <main class="page">
+    <header class="site-header">
+      <h1>Savage Gaming 2 Library</h1>
+    </header>
+
+    <nav class="rule-nav" aria-label="Library rules">
+      <a href="#rule-1">1. Framing</a>
+      <a href="#rule-2">2. Kill panel</a>
+      <a href="#rule-3">3. Clip boundaries</a>
+      <a href="#rule-4">4. Cover and ending</a>
+    </nav>
+
+    <section class="rule-card" id="rule-1" aria-labelledby="rule-1-title">
+      <h2 class="rule-title" id="rule-1-title"><span class="number">1</span>Rule 1: Framing for vertical shorts</h2>
+      <p>Measured from the reference short Ahmed sent: place the gameplay in a centered band 1080 pixels wide and about 955 pixels tall, with black above and below.</p>
+      <p>For a 1600×720 recording, crop the source width to about 814 pixels, centered, then scale that crop to 1080×955 before placing it in the vertical frame.</p>
+      <p>Do not use a full-bleed 9:16 crop, and do not fit the whole 20:9 frame into the vertical frame with black bars. Crop the sides first, then place the band.</p>
+    </section>
+
+    <section class="rule-card" id="rule-2" aria-labelledby="rule-2-title">
+      <h2 class="rule-title" id="rule-2-title"><span class="number">2</span>Rule 2: Fixed identity panel and kill readout</h2>
+      <p class="reference">Visual reference: <a href="https://youtube.com/shorts/bCbYd-3FfJU" target="_blank" rel="noopener noreferrer">Savage Gaming short</a></p>
+      <p>Match the kill count, the game's kill phrase, and the killed hero portrait to the style shown in that reference, while keeping the gameplay band dimensions from Rule 1.</p>
+      <p>In the 1080×1920 vertical frame, keep the gameplay band exactly 1080×955, centered from y=482 to y=1437. The identity panel fills the top black area, about 482 pixels high. Keep all panel elements, including the kill phrase, in the black area and never over the gameplay; leave the lower black area below the band black.</p>
+      <p>The upper panel is part of the frame, not an overlay. It stays fixed and does not resize or reposition the gameplay band from Rule 1.</p>
+      <p>The panel carries five items:</p>
+      <ol>
+        <li>The SAVAGE GAMING lockup at the left, with a red rule under it.</li>
+        <li>A red-outlined box at the right of the lockup, showing the kill's order in the reel.</li>
+        <li>Under the red rule, a headline reading KILL plus that same kill number, with KILL in white and the number in red.</li>
+        <li>At the right, a progress line showing the current kill number over the reel's total kills, such as 1/3, 2/3, 3/3.</li>
+        <li>Under the headline, the game's own kill phrase in English capital letters, changing to match the words shown or spoken for that kill, such as YOU HAVE SLAIN AN ENEMY, MEGA KILL, SHUT DOWN, or SAVAGE.</li>
+      </ol>
+      <p>The game's own kill banner shows the killed hero's portrait on the right. Crop that portrait from the banner and place it beside the boxed count in the upper panel for that kill, matching the kill's order in the reel. Do not add or replace anything in the gameplay band or the game's banner.</p>
+    </section>
+
+    <section class="rule-card" id="rule-3" aria-labelledby="rule-3-title">
+      <h2 class="rule-title" id="rule-3-title"><span class="number">3</span>Rule 3: Hook and kill clip boundaries</h2>
+      <p>Build the hook at the start of the reel from the kill clips themselves, cutting to the moment the game says the kill phrase. Then play each kill from the start of its own action until its kill banner finishes and disappears. Set clip boundaries by the action's start and the banner's disappearance, not by fixed lead-in or tail offsets.</p>
+    </section>
+
+    <section class="rule-card" id="rule-4" aria-labelledby="rule-4-title">
+      <h2 class="rule-title" id="rule-4-title"><span class="number">4</span>Rule 4: Cover and game-specific ending</h2>
+      <p>Choose the cover from the most striking moment inside the gameplay. Add a hook word in a professional, creative treatment, use colors that suit the gameplay background, and place a PNG of the hero being played on the cover.</p>
+      <p>End the video with a question or line that fits the game. This replaces the on-screen follow CTA, rather than appearing alongside it. Keep the follow ask in the platform captions.</p>
+    </section>
   </main>
 </body>
 </html>
