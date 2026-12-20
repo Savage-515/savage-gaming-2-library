@@ -26,3 +26,9 @@ The game's own kill banner shows the killed hero's portrait on the right. Crop t
 # Rule 3: Hook and kill clip boundaries
 
 Build the hook at the start of the reel from the kill clips themselves, cutting to the moment the game says the kill phrase. Then play each kill from the start of its own action until its kill banner finishes and disappears. Set clip boundaries by the action's start and the banner's disappearance, not by fixed lead-in or tail offsets.
+
+# Rule 4: Cover and game-specific ending
+
+Choose the cover from the most striking moment inside the gameplay. Add a hook word in a professional, creative treatment, use colors that suit the gameplay background, and place a PNG of the hero being played on the cover.
+
+End the video with a question or line that fits the game. This replaces the on-screen follow CTA, rather than appearing alongside it. Keep the follow ask in the platform captions.
