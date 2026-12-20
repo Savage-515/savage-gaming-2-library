@@ -8,9 +8,11 @@ Do not use a full-bleed 9:16 crop, and do not fit the whole 20:9 frame into the 
 
 # Rule 2: Fixed identity panel and kill readout
 
-Measured from the second reference short Ahmed sent: at the reference's 1080-pixel width, the dark upper panel is about 475 pixels high above a gameplay band about 910 pixels high. The panel is about 0.52 times the gameplay-band height. Keep those relative proportions with the fixed gameplay-band geometry in Rule 1.
+Visual reference: https://youtube.com/shorts/bCbYd-3FfJU. Match the kill count, the game's kill phrase, and the killed hero portrait to the style shown in that reference, while keeping the gameplay band dimensions from Rule 1.
 
-The upper panel is part of the frame, not an overlay. It stays fixed and does not move; it must not change, resize, or reposition the gameplay band from Rule 1.
+In the 1080×1920 vertical frame, keep the gameplay band exactly 1080×955, centered from y=482 to y=1437. The identity panel fills the top black area, about 482 pixels high. Keep all panel elements, including the kill phrase, in the black area and never over the gameplay; leave the lower black area below the band black.
+
+The upper panel is part of the frame, not an overlay. It stays fixed and does not resize or reposition the gameplay band from Rule 1.
 
 The panel carries five items:
 1. The SAVAGE GAMING lockup at the left, with a red rule under it.
@@ -19,4 +21,8 @@ The panel carries five items:
 4. At the right, a progress line showing the current kill number over the reel's total kills, such as 1/3, 2/3, 3/3.
 5. Under the headline, the game's own kill phrase in English capital letters, changing to match the words shown or spoken for that kill, such as YOU HAVE SLAIN AN ENEMY, MEGA KILL, SHUT DOWN, or SAVAGE.
 
-The game's own kill banner shows the killed hero's portrait on the right. Crop that portrait from the banner and place it beside the boxed count in the upper panel for that kill, matching the kill's order in the reel. Do not add or replace anything in the gameplay band.
+The game's own kill banner shows the killed hero's portrait on the right. Crop that portrait from the banner and place it beside the boxed count in the upper panel for that kill, matching the kill's order in the reel. Do not add or replace anything in the gameplay band or the game's banner.
+
+# Rule 3: Hook and kill clip boundaries
+
+Build the hook at the start of the reel from the kill clips themselves, cutting to the moment the game says the kill phrase. Then play each kill from the start of its own action until its kill banner finishes and disappears. Set clip boundaries by the action's start and the banner's disappearance, not by fixed lead-in or tail offsets.
