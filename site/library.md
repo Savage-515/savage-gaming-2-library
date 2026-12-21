@@ -166,7 +166,7 @@ Before any rendered MP4 or cover leaves the build, complete every numbered check
 
 ## Format 2: The Debt
 
-**Status: frozen.** This sheet is the contract for the format. The reference result is `final_v13.mp4`. Nothing in this sheet, and nothing in a build that follows it, changes again without Ahmed's word. If a new match makes something in here impossible, stop and ask; do not improvise a variation.
+**Status: frozen.** This sheet is the contract for the format. Two reference results, both frozen: the video `final_v14.mp4` and the cover `the-debt-cover-final.png`, accepted by Ahmed on 21 December 2026. Nothing in this sheet, and nothing in a build that follows it, changes again without Ahmed's word. If a new match makes something in here impossible, stop and ask; do not improvise a variation.
 
 Working name while it was built: "Format 2: Revenge". Same format, renamed. Any older note using that name refers to this sheet.
 
@@ -180,15 +180,42 @@ It is a separate format from Format 1 (Kills), not a variant of it. Format 1 is 
 
 ### Reference result (frozen)
 
-`final_v13.mp4` - 1080x1920, 30 fps, 607 frames, 20.233 s, H.264 CRF 17 preset medium, yuv420p, 18.81 MB, 7.44 Mbps, AAC stereo game audio. Three kill events on the enemy, the pair of back-to-back banners counted once. Ends 03 / 01.
+`final_v14.mp4` - 1080x1920, 30 fps, 607 frames, 20.233 s, H.264 CRF 15 preset slow, lanczos scaling, yuv420p, 24.98 MB, 9.63 Mbps, AAC stereo game audio at 256 kbps. Three kill events on the enemy, the pair of back-to-back banners counted once. Ends 03 / 01.
+
+One English render only. The Arabic variant is dormant: all copy is English on all four platforms, so there is no destination for a second render. Do not produce one unless that changes.
 
 Any build that claims to match this format must pass the acceptance checks at the bottom of this sheet.
+
+### Cover rule (every format)
+
+Accepted reference: `the-debt-cover-final.png`, 1080x1920. A cold build reproduces that file's geometry from the numbers below. Format 1's cover rules come first and are unchanged; The Debt's own content rules follow them.
+
+Format 1 rules, measured off the approved Format 1 cover:
+
+1. Canvas 1080x1920, no border.
+2. Top block y 0-540 sits on the format's plate, never pure black. For The Debt the plate is the video's own gradient: (22,9,6) at y=0, (12,5,3) at y=175, (6,4,2) at y=338 and below, plus a soft warm glow of #56220F at about 30% low centre behind the figures so they lift off the plate.
+3. Title line 1: heavy black grotesque, ink top y=202, cap height 163-171, the leading number in coral #CA6059 and the words in white #F5F1EC, drawn as one centred unit with a 26 px gap between the number and the first letter. The accepted cover used DejaVu Sans Bold at 228 px, ink box y 202-373. The check is the ink box, not the point size: 202 at the top is fixed.
+4. Title line 2: same face, ink box y 450-512, white, tracked +3.
+5. Centred coral rule 300x7 at y 540-546, then a full-width 3 px rule at y 558-560 in the plate's mid tone (150,120,110).
+6. Game band: a real frame from this match, full width, 1080x240 at y 561-801, cropped at native resolution and never upscaled. 240 px, not Format 1's 319: at this canvas 319 leaves the title and the two figures no room.
+7. Lockup: the SAVAGE GAMING lockup as one supplied image, 210 px wide, bottom left at x=56, bottom edge at y=1860. The whole lockup including the Mobile Legends Bang Bang emblem sits inside the frame: never clipped, never rebuilt from parts.
+8. No other text on the cover: no hashtag, no handle, no numbers beyond the kill count.
+
+The Debt's own cover content:
+
+9. The played hero, the one who took the kills: official full-body art at native resolution, large, low left, bleeding off the left edge and the bottom edge. Accepted cover: 1365x1100 rendered from the 2681x2160 official art, placed at (-210, 820).
+10. The victim, the player the kills were taken on: a true cut-out of official full-body art at native resolution, smaller than the hero, bottom right, bleeding off the right edge and the bottom edge. Accepted cover: 715x420 from a 735x432 crop of a 735x498 source, placed at (550, 1500), 185 px of it off the right edge and its lower edge on the frame edge. Never a card crop, never a circle or ringed portrait, never a crop of gameplay, never upscaled above its source pixels. A card is out of spec: if official full-body art with transparency does not exist for the victim, stop and ask Ahmed for it rather than substituting one.
+11. Cut-out prep. When the art arrives flattened on white, un-mix the white before use (C = (P - (1-a) x 255) / a on every pixel with alpha) so no pale fringe survives, then bite one pixel off the alpha edge. Crop away any painted ground shadow: at cover scale it reads as a stray shape on the plate, not a shadow.
+12. VS between the two figures, made of fire: hot yellow-white core running the centre of each stroke, orange through the body, deep red at the outer edge, hotter at the base than at the top, flame tongues rising off the letterforms, a soft red glow behind. It must read as the letters V and S at a glance: dial the fire back until the word is legible first and fire second. Accepted cover: 200 px, ink box 283x151 at (310, 1116), centred on x=452.
+13. The cover is one image. No variants, no alternate titles.
 
 ### Part A — Fixed visual constants
 
 #### Canvas, timing, structure
 
-- Canvas 1080x1920, 30 fps, CRF 17.
+- **Quality standard: highest possible quality, single generation.** The final render pulls the match recording directly. Crop, scale and frame-rate conversion all happen inside the final filter graph. No intermediate segment encodes, no second pass, no concat re-encode of earlier renders. Any build that feeds the encoder a file this pipeline already encoded is out of spec.
+- Encode spec: libx264, CRF 15, preset slow, lanczos scaling, yuv420p, 30 fps, audio AAC 256 kbps stereo. State the measured bitrate, file size and generation count in the build report.
+- Canvas 1080x1920, 30 fps.
 - Top panel y=0-394, warm dark gradient sampled row by row from the Format 1 build, never pure black.
 - Gameplay band 1080x955 at x=0, y=395, running y 395-1350 edge to edge.
 - Bottom band y=1350-1919, pure black.
@@ -216,7 +243,8 @@ Any build that claims to match this format must pass the acceptance checks at th
   - 230: 8,1,1
   - 285: 6,1,0
   - 340: 3,1,0
-- Reference values in the rendered v13 frame at x=1000: y=10 (22,9,6), y=175 (12,5,3), y=340 (6,4,2). These are the plate plus the +4 lift plus codec. Report the sampled values at y=10, 175 and 340 in any build report.
+- Reference values in the rendered frame at x=1000: y=10 (22,9,6), y=175 (12,5,3), y=338 (6,4,2). These are the plate plus the +4 lift plus codec. Report the sampled values at y=10, 175 and 338 in any build report.
+- The +4 lift was re-measured after the move to a single CRF 15 generation: the render still lands on those three values within one level, so the lift stands. A single generation crushes these near-black tones by about 1 level rather than about 5; the lift is carried by the plate, not by the codec, and it still lands the panel on the reference look. If a future encode setting changes that, re-measure and adjust the lift so the render still lands on (22,9,6), (12,5,3), (6,4,2) at x=1000.
 - The plate is a full 1080x395 image, never a solid fill and never pure black.
 
 #### Top panel: the lockup overlay
@@ -282,15 +310,25 @@ Any build that claims to match this format must pass the acceptance checks at th
 
 1. Closing-line wording. "DEBT PAID" is the reference build's placeholder, not fixed copy.
 2. Library-wide font family, size and weight. The reference build's faces are named above so a cold build can match v13; if the library settles a different face, revise this sheet rather than varying per video.
-3. Enemy portrait source when no official art exists for the skin played.
+3. Enemy portrait source when no official art exists for the skin played. The cover rule settles this for the cover: ask Ahmed for real art, never substitute a card. The video's portrait circles still use the banner portraits, which are always available.
+
+### What a cold build still needs from Ahmed
+
+Everything else in this sheet is mechanical: a builder holding only this sheet and a new match lands on the same result. These are the places where the sheet cannot decide for him.
+
+1. Whether the match is a Debt match at all. It needs one death he took and at least one kill on that same enemy. No death, or no kill on that enemy, and it is not this format.
+2. The victim's hero art. The victim himself is read from the kill banners, never chosen, but if official full-body art with transparency does not exist for that hero, the build stops and Ahmed supplies the art or decides the substitute. A card crop is out of spec and is never shipped as a compromise.
+3. The cover's number and closing words. "N KILLS" follows the kill count; the closing line is not fixed copy. "3 KILLS / DEBT PAID." is the reference, not a template to copy when the story differs.
+4. Any copy line the story needs that this sheet does not name.
+5. Whether an Arabic render is wanted. It is dormant because every destination is English. Reviving it is his call, not a builder's.
 
 ### Build procedure for a cold build
 
-1. Assemble the cut: clean source segments, death first, then kills in match order, at 30 fps. Record the frame index and time of every banner start on the assembled cut, measured at the source's true frame rate (a 359/12 = 29.9167 fps source drifts a frame every 30 s).
+1. Assemble the cut inside the final filter graph: one input per source segment, each with its own seek and duration on the match recording, then crop, lanczos scale, fps conversion to 30 and concat in the same graph that draws the overlays and encodes. Nothing intermediate is written to disk. Record the frame index and time of every banner start on the assembled cut, measured at the source's true frame rate (a 359/12 = 29.9167 fps source drifts a frame every 30 s). Verify the assembled cut frame for frame against the reference result: for each segment, the best-matching frame offset must be 0. A segment one frame out is a rebuild, not a note.
 2. Build the base plate PNG: gradient from the sampled rows plus the +4 lift, lighter-blend `panel_base.png` over it, paste the two portrait circles at (345,175) and (605,175), draw the 24x5 coral dash at (528,238)-(551,242).
 3. Build the text layers: a 1080x140 layer placed at y=200 carrying the counters and the phrase line (baseline y=330 is 130 down into it), and a 1080x170 layer placed at y=1580 carrying THE DEBT card and the closing line (baseline y=1700 is 120 down into it). Both as alpha video at 30 fps, full length, one frame per output frame.
 4. Build one pulse clip per kill: 220x220 alpha frames, the scorer's circle scaled 1.00 to 1.12 and back over 10 frames, placed at (centre-110, 130), enabled for 0.33 s from that kill's time.
-5. Composite in this order: social strip, base plate PNG, text layer 1, text layer 2, the pulse clips, then the flash frames. Encode CRF 17 preset medium, yuv420p, 30 fps, audio from the cut at AAC 192k.
+5. Composite in this order: social strip, base plate PNG, text layer 1, text layer 2, the pulse clips, then the flash frames, all in the same graph that builds the cut. Encode libx264 CRF 15 preset slow, lanczos, yuv420p, 30 fps, audio from the cut at AAC 256k, in one pass from the match recording.
 
 ### Acceptance checks - the build matches only if all of these pass
 
@@ -306,7 +344,8 @@ Any build that claims to match this format must pass the acceptance checks at th
 10. **Social row.** At 2x zoom it matches the Format 1 strip frame for frame, including the handle wave. No redraw, no rescale, no re-compress.
 11. **Cards.** THE DEBT fades in at the death over 0.55 s and holds; the closing line types in after the last banner has cleared and the video ends on it with its rule expanded to 260 px.
 12. **Audio.** Game audio only, no music, no added effects.
-13. **Encode.** CRF 17, state the match source resolution in the report: a 1600x720 source is a 1.33x upscale into the 955-tall band.
+13. **Cover.** The cover matches `the-debt-cover-final.png` on these measurements: title line 1 ink top y=202 with the number coral #CA6059 and the words white; line 2 ink 450-512; coral rule 300x7 at 540-546; full-width rule at 558-560; band exactly 240 px at 561-801 and a real frame of this match; the hero bleeding off the left edge, the victim bleeding off the right and bottom edges; the victim a true cut-out with no pale fringe and no visible card edge; the VS legible as V and S with the fire reading second; the whole lockup including the emblem inside the frame with its bottom edge at y=1860.
+14. **Encode.** CRF 15, preset slow, lanczos, AAC 256k, and exactly one generation: the delivered file is the first and only encode of the match recording. State the generation count, measured bitrate, file size and the match source resolution in the report; a 1600x720 source is a 1.33x upscale into the 955-tall band.
 
 ### Method notes - reading the match
 
