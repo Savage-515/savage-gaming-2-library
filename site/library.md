@@ -35,38 +35,79 @@ End the video with a question or line that fits the game. This replaces the on-s
 
 ## Format 1: Kills
 
-Activate this format when Ahmed sends a match and asks for `kills` or says `نعمل كيلات`. Build only this six-kill vertical reel. Use one match per HyperFrames project and the user-supplied gameplay file and hero art. If either input is missing or its path is unclear, stop and ask Ahmed for the file or path. Do not guess an input or build from another hero.
+Activate this format when Ahmed sends a match and asks for `kills` or says `نعمل كيلات`. Use the user's supplied match and hero art. Build with Muse. This format is the approved reel-and-cover reference below, not the older v6.4 layout. It has a fixed visual system and per-video values. Do not hard-code the reference reel's six kills, hook, score, kill phrases, or end question.
 
-### Selection and mandatory audit
+### Part A — Fixed visual constants
 
-Before every build, inspect the whole match and audit every candidate kill. For each candidate, record its timestamp and kill type, verify that the team kill counter ticks at the event, and confirm that the kill banner shows Ahmed's own hero portrait on the left. A coloured team ring alone is not proof. Reject any banner or event that is a monster, Turtle, Lord, or tower; monster kills never count in any video. Accept only qualifying kill banners: Double Kill, Triple Kill, Maniac, Savage, Shutdown, Instant Kill, Solo Kill, or Mega Kill.
+#### Canvas and sequence
 
-Compare the full audit with Ahmed's scoreboard row. Report the scoreboard kill total, the number of confirmed qualifying kills across the whole match, and which events pass or fail before editing. The audited total must reconcile with his scoreboard row. Select the six strongest confirmed qualifying kills for the reel, using only events that pass the audit; then arrange the selected kills in match order. If fewer than six pass, or the audit total does not match the scoreboard row, stop and report the mismatch; do not pad, infer, or relabel a kill. Keep the counted total at six in the reel, cover, panel, and check sheet.
+- Reel canvas: 1080×1920. The reference export is 359/12 fps (29.9167 fps), 25.504 seconds, and 763 frames. These are measured reference metadata; duration is not fixed when the kill count changes.
+- Counted-clip layout: black panel y=0–394 (395 px); full-width gameplay x=0–1079, y=395–1349 (1080×955 px); lower black band y=1350–1919 (570 px).
+- Opening teaser: about 4.5 seconds, with gameplay x=0–1079, y=210–1164 (1080×955 px), and no KILL/counter panel. The first kill banner is already visible on frame 0. The reference teaser beats are about 0.30, 1.80, and 3.30 seconds. Preview up to three distinct selected kills; do not count teaser appearances.
+- Each counted kill starts 1.5 seconds before its own banner and plays at normal speed. Teaser clips do not replace or count as the full kill clips.
+- Keep the source gameplay moving. Do not freeze or replace it with a still. In the reference, the end line is in the lower black band, not over gameplay; clear it fully at least 2.0 seconds before the final frame and keep gameplay moving afterward.
 
-### Hook and sequence
+#### Counted panel geometry and style
 
-Use only footage of Ahmed's own hero. Create a separate teaser of about 4.5 seconds that previews three of the six strongest confirmed qualifying kills. Start with the strongest kill's banner already visible on frame 0, with no lead-in. In the reference build, the three banner beats land around 0.30, 1.80, and 3.30 seconds; keep the first banner visible from frame 0. Show gameplay action at the first frame, not a logo, title card, or fade. Use English hook text of 2–4 words. Approved reference hook: `6 KILLS. NO EXIT.`
+Coordinates below are measured on the 1080×1920 approved reel. Text bounds are visible raster glyph bounds, not font-size measurements.
 
-After the teaser, play the six distinct audited kills in match order. The teaser is separate from the counted sequence, does not replace any of the six clips, and does not increment the counter. The kills previewed in the teaser still receive their full counted clips. Start each counted kill clip exactly 1.5 seconds before its banner, including the kill used to open the teaser. For this format, this fixed lead-in overrides Rule 3's general clip-boundary instruction. Keep each clip at normal speed unless Ahmed gives a new instruction, and end it after its banner has disappeared.
+- Panel background: black / near-black; panel ends at y=394.
+- SAVAGE GAMING / game-mark lockup is at the upper left. Its visible logo and wordmark stay as supplied; do not redraw them. The subtle dark-red header divider spans about x=120–891, y=140–143.
+- Short coral accent rule: about x=121–206, y=174–180 (86×7 px).
+- Current/total counter: upper right, visible glyph bounds about x=760–882, y=175–203; muted rose. Reference text is `01 / 06`, with spaces around the slash.
+- Headline: `KILL` is white, about x=129–330, y=210–274; its sequence number is coral, about x=363–456, y=209–275. Do not color the word KILL coral.
+- Kill type/phrase: uppercase pale yellow, about x=123–310, y=314–332 in the first reference kill.
+- Long coral rule: about x=120–890, y=345–348 (771×4 px).
+- The panel fields transition between kills; sampled frames show the white `KILL` and counter remaining while the sequence number and phrase briefly disappear. Keep the change animated, not as a frozen panel. Exact transition timing/easing is an open slot to measure on a build.
 
-Keep the 1080×1920 frame and the centered gameplay band from Rule 1. Keep the identity panel in the fixed position from Rule 2. For this format, replace Rule 2's generic kill headline and progress line with this panel: red `KILL NN`, the matching `NN/06` counter beside it, the kill type underneath, and Ahmed's own hero visible in the game's banner. Keep the rest of Rule 2's fixed layout. Update the counted sequence in match order from `01/06` through `06/06`; do not count the teaser in the panel.
+#### Victim portraits in the panel
 
-Do not freeze, hold, or replace gameplay with a still anywhere. Continue the sixth kill's source footage into the match after the kill, so gameplay remains live and visibly moving through the final frame. Keep the complete reel between 24 and 26 seconds; target about 25.5 seconds.
+- Add a circular portrait cropped from the victim side of that kill's own in-game banner. Which victim portraits appear is a per-video, per-kill value. Keep the circular crop and a coral-red ring as fixed elements.
+- Place the portrait row immediately to the right of the `KILL NN` number, under the `NN / N` counter. The row grows left to right in banner order as each victim appears; do not replace portraits already shown in that clip.
+- Size the row for up to five portraits side by side, the design limit. Derive badge size and gaps from the available panel space so all five fit without touching or overlapping the kill number, the counter, or either horizontal rule.
+- Trigger a screen flash when each portrait appears.
+- Open slots for the first rebuild: badge diameter; ring thickness; row x/y bounds; inter-portrait gap; and clearance to the kill number, counter, and rules. Also record the flash duration/frames and intensity. Fill these from the five-portrait check frame, not from the earlier single-portrait mockup.
 
-Place `WHO'S NEXT?` over the moving gameplay as the ending line, not on a still card. Finish its full animation and remove it completely, with no partial fade or ghost, at least 2.0 seconds before the last frame. Keep the gameplay moving after the words disappear.
+#### Lower band and ending line
 
-### Cover and brand
+- Social row sits in the lower black band around y=1398–1435. Order: YouTube, TikTok, Instagram, Facebook, a thin coral divider, then plain text `@Savagegaming.515`.
+- Approximate icon glyph bounds: YouTube x=284–318, y=1402–1428; TikTok x=348–378, y=1398–1432; Instagram x=408–442, y=1398–1432; Facebook x=470–504, y=1398–1432. Divider x=531–533, y=1403–1429. Handle x=560–793, y=1407–1435.
+- The handle is plain text, not a rounded pill. The approved cover does not show this social row or handle.
+- The ending question/line is video-specific. Keep it centered in the lower black band while gameplay continues above. In the reference, its visible glyph bounds were about x=187–893, y=1601–1670; it was last visible at frame 692 and fully gone at frame 693, 2.31 seconds before frame 762. Use the words and position as per-video content, not fixed copy.
 
-Create a separate 1080×1920 cover. Set `6 KILLS` in red and white, with `NO EXIT.` underneath. Include a gameplay strip with a real kill banner that shows Ahmed's own hero portrait on the left, the supplied hero art, and the Savage Gaming mark at the bottom. Use the approved supplied brand assets and existing Savage Gaming treatment: the top tile with the S mark and `SAVAGE GAMING`, the `@Savagegaming.515` pill, the platform row, and the handle band. Preserve their approved layout and assets; do not redraw or redesign them. Keep all on-screen copy in English.
+#### Cover construction
 
-### Audio
+- Separate 1080×1920 cover. Reference title glyph bounds: red count x=125–257, y=202–365; white `KILLS` x=319–953, y=202–365; payoff x=320–760, y=450–512.
+- Coral underline: x=315–764, y=540–546 (450×7 px). Its clean sampled color is `#CE6259` (RGB 206,98,89). A full-width coral edge caps the gameplay strip at y=557–560; gameplay starts below it.
+- Use the supplied hero art overlapping the gameplay strip and the Savage Gaming mark at bottom-left. Keep supplied brand art intact. Do not add a platform row or handle to the cover; neither appears in the approved cover.
+- The raster shows a heavy uppercase sans style, but does not identify a font family. Do not substitute a font from the older library.
 
-Use game audio and sound effects only. Do not add music, narration, or audio from another app's library. Keep sound effects subordinate to the game audio.
+#### Type and color slots
 
-### Deliverables and mandatory self-check
+- `FONT_FAMILY`: OPEN, cannot be identified from the raster reference.
+- `FONT_SIZE_AND_WEIGHT`: OPEN, exact type settings cannot be recovered from raster glyph bounds; match the reference visually and record the actual build settings.
+- `PANEL_CORAL`: sampled from the panel-rule core, approximately RGB(212,95,85) / `#D45F55`; the concept ring samples near RGB(214,86,86) / `#D65656`. Treat these as one coral visual token and confirm the exact rendered match in the first build. The cover underline separately measures `#CE6259`.
+- `SCREEN_FLASH_DURATION`: OPEN until measured on the first implemented build.
+- `COVER_HERO_ART_BOUNDS`: OPEN; preserve the approved overlapping treatment and measure final placement from the first cover build.
 
-Return the rendered MP4, the cover PNG, and a check sheet. Before delivery, run a frame-by-frame stillness scan across the entire rendered file. Compare every consecutive pair of frames; report the longest run of identical or near-identical frames in frames and seconds, where it occurs, and the pixel-difference method or threshold used. Do not accept a dead stretch longer than 0.07 seconds, and report any stillness in the final tail. Verify that gameplay moves through the last frame.
+### Part B — Per-video values
 
-On the check sheet, include the last ten frames, the first frame where `WHO'S NEXT?` is completely gone, the last frame number, the time gap between them, the panel counter, and the audit result for every selected kill. Confirm the hook starts on frame 0 with a banner, the total is six, the counter ends at `06/06`, and the end text is fully gone at least 2.0 seconds before the end. Report the measured values, not only that the checks passed.
+Set these from the match, the current request, and the approved selection for that video. Do not reuse example values as defaults.
 
-Reference result for this format: 25.504 seconds, 763 frames, 1080×1920, six audited kills, and the hook banner on frame 0. `WHO'S NEXT?` was last visible at frame 692 and completely gone at frame 693, 2.31 seconds before last frame 762. The longest stillness run was two frames (about 0.07 seconds), occurring at about 12.10 and 15.74 seconds. The last ten frames were all distinct; their consecutive mean pixel differences ranged from 0.03 to 2.41 on a 0–255 scale. Use these as comparison values, not as claims about a future file; measure and report every new build.
+- `N`: selected, audited qualifying kill count for this video. It is not fixed at six. The current request/approved selection must settle N; if it does not, ask before editing.
+- For each selected kill: source timestamp, match-order number (`01` through `N`), game kill type/phrase as shown, scoreboard/event check, the player's own-hero portrait audit, and every victim portrait visible on the victim side of that kill's own banner.
+- `NN / N` counter updates in match order. Example only: `01 / 06` through `06 / 06`.
+- Match score/result and any score display: read from this video's scoreboard. The approved reference does not establish a separate fixed score graphic or its placement; do not invent one.
+- Hook/payoff copy: English, driven by this video's kill count and hero, using the count plus a two-word payoff as the pattern. The reference phrase `6 KILLS. NO EXIT.` is an example, not fixed copy. The teaser itself is the opening visual hook; frame 0 starts on the in-game kill banner.
+- End question/line: choose for this video's gameplay; `WHO'S NEXT?` is an example, not fixed wording.
+- Cover count and payoff copy change with the current video. Keep the reference's red count, white `KILLS`, payoff underneath, underline, gameplay strip, hero art, and brand mark.
+
+### Audit, build, and delivery checks
+
+Before editing, inspect the full match and audit each candidate: record its timestamp and type, check the team kill counter at the event, and verify Ahmed's own hero portrait is on the left of the in-game kill banner. A colored team ring alone is not proof. Exclude monsters, Turtle, Lord, and towers. Accept qualifying kill events such as Double Kill, Triple Kill, Maniac, Savage, Shutdown, Instant Kill, Solo Kill, and Mega Kill. Reconcile confirmed qualifying events with Ahmed's scoreboard row. Select only events that pass; order them by match time. If the candidate total, score reconciliation, or requested N is unresolved, stop and report it rather than padding or relabeling a kill.
+
+Use game audio and sound effects only; no music, narration, or audio from another app's library. Return the rendered MP4, cover PNG, and a check sheet. Scan every consecutive frame pair for stillness; report method/threshold, longest run in frames and seconds, where it occurred, and any stillness in the final tail. Confirm gameplay moves through the last frame. On the check sheet record N, the counter, each selected kill's audit, the last ten frames, the frame where the end line first becomes fully gone, the last frame, and their time gap. Report actual measurements for each build.
+
+Reference comparison only: the supplied six-kill sample is 25.504 seconds, 763 frames, 1080×1920, and 29.9167 fps. Its end line was fully gone by frame 693, 2.31 seconds before the final frame 762. The longest stillness run was two frames (about 0.07 seconds), around 12.10 and 15.74 seconds; the last ten frames were distinct. Do not treat those results as claims about a new video.
+
+Do not add captions or hashtags to this format entry.
