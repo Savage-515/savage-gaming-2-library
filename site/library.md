@@ -105,6 +105,8 @@ The counter never cuts to its new value. Every increment rolls, and the value ro
 - Use the supplied hero art overlapping the gameplay strip and the Savage Gaming mark at bottom-left. Keep supplied brand art intact. Do not add a platform row or handle to the cover; neither appears in the approved cover.
 - The raster shows a heavy uppercase sans style, but does not identify a font family. Do not substitute a font from the older library.
 
+**Cover application:** the cover is never burned into the head of the video. The video opens on the action - the hook decides reach, and a title card at the head costs the first second on every platform. YouTube takes the cover PNG as its custom thumbnail. TikTok and Instagram take a frame chosen from the video itself, at the moment that reads best. Facebook picks its own frame and he swaps it in the app afterwards. Decided 21 December 2026.
+
 #### Type and color slots
 
 - `FONT_FAMILY`: OPEN, cannot be identified from the raster reference.
@@ -208,6 +210,8 @@ The Debt's own cover content:
 11. Cut-out prep. When the art arrives flattened on white, un-mix the white before use (C = (P - (1-a) x 255) / a on every pixel with alpha) so no pale fringe survives, then bite one pixel off the alpha edge. Crop away any painted ground shadow: at cover scale it reads as a stray shape on the plate, not a shadow.
 12. VS between the two figures, made of fire: hot yellow-white core running the centre of each stroke, orange through the body, deep red at the outer edge, hotter at the base than at the top, flame tongues rising off the letterforms, a soft red glow behind. It must read as the letters V and S at a glance: dial the fire back until the word is legible first and fire second. Accepted cover: 200 px, ink box 283x151 at (310, 1116), centred on x=452.
 13. The cover is one image. No variants, no alternate titles.
+
+**Cover application:** the cover is never burned into the head of the video. The video opens on the action - the hook decides reach, and a title card at the head costs the first second on every platform. YouTube takes the cover PNG as its custom thumbnail. TikTok and Instagram take a frame chosen from the video itself, at the moment that reads best. Facebook picks its own frame and he swaps it in the app afterwards. Decided 21 December 2026.
 
 ### Part A — Fixed visual constants
 
