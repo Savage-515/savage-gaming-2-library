@@ -25,7 +25,13 @@ The game's own kill banner shows the killed hero's portrait on the right. Crop t
 
 # Rule 3: Hook and kill clip boundaries
 
-Build the hook at the start of the reel from the kill clips themselves, cutting to the moment the game says the kill phrase. Then play each kill from the start of its own action until its kill banner finishes and disappears. Set clip boundaries by the action's start and the banner's disappearance, not by fixed lead-in or tail offsets.
+Build the hook at the start of the reel from the kill clips themselves, cutting to the moment the game says the kill phrase. Counted footage follows these clip-boundary rules:
+
+- Ordinary single kills stay as separate clips. Each clip starts at the beginning of the kill action and runs until its own in-game banner finishes and disappears. Play at normal speed; set boundaries by the action and banner, not by fixed offsets.
+- When confirmed consecutive kills form one game multi-kill sequence, Double Kill, Triple Kill, Maniac, or Savage, record the whole sequence as one continuous clip from the first action through the final kill banner's disappearance. Never split or cut between its kills; preserve the real-time gameplay in event order.
+- Inside that continuous clip, advance the kill number and current/total counter as each kill lands. Keep portraits already shown and add one portrait for each next victim in order, each with its own flash. Do not reset the panel, counter, or portrait row between kills in the sequence.
+
+This sequence rule overrides separate per-kill clip boundaries only for kills in that multi-kill sequence. Ordinary single kills keep their existing separate-clip treatment.
 
 # Rule 4: Cover and game-specific ending
 
@@ -44,7 +50,7 @@ Activate this format when Ahmed sends a match and asks for `kills` or says `نع
 - Reel canvas: 1080×1920. The reference export is 359/12 fps (29.9167 fps), 25.504 seconds, and 763 frames. These are measured reference metadata; duration is not fixed when the kill count changes.
 - Counted-clip layout: black panel y=0–394 (395 px); full-width gameplay x=0–1079, y=395–1349 (1080×955 px); lower black band y=1350–1919 (570 px).
 - Opening teaser: about 4.5 seconds, with gameplay x=0–1079, y=210–1164 (1080×955 px), and no KILL/counter panel. The first kill banner is already visible on frame 0. The reference teaser beats are about 0.30, 1.80, and 3.30 seconds. Preview up to three distinct selected kills; do not count teaser appearances.
-- Each counted kill starts 1.5 seconds before its own banner and plays at normal speed. Teaser clips do not replace or count as the full kill clips.
+- Counted clips use Rule 3 boundaries: ordinary single kills remain separate clips, while each qualifying multi-kill sequence is one uninterrupted clip from its first action through its final banner disappearance. Keep normal speed. Teaser appearances do not count as full clips.
 - Keep the source gameplay moving. Do not freeze or replace it with a still. In the reference, the end line is in the lower black band, not over gameplay; clear it fully at least 2.0 seconds before the final frame and keep gameplay moving afterward.
 
 #### Counted panel geometry and style
@@ -63,7 +69,7 @@ Coordinates below are measured on the 1080×1920 approved reel. Text bounds are 
 #### Victim portraits in the panel
 
 - Add a circular portrait cropped from the victim side of that kill's own in-game banner. Which victim portraits appear is a per-video, per-kill value. Keep the circular crop and a coral-red ring as fixed elements.
-- Place the portrait row immediately to the right of the `KILL NN` number, under the `NN / N` counter. The row grows left to right in banner order as each victim appears; do not replace portraits already shown in that clip.
+- Place the portrait row immediately to the right of the `KILL NN` number, under the `NN / N` counter. The row grows left to right in banner order as each victim appears; do not replace portraits already shown in that clip. During a continuous multi-kill sequence, keep each portrait already shown and append the next victim portrait as each kill lands; each new portrait gets its own flash, and the row does not reset between kills.
 - Size the row for up to five portraits side by side, the design limit. Derive badge size and gaps from the available panel space so all five fit without touching or overlapping the kill number, the counter, or either horizontal rule.
 - Trigger a screen flash when each portrait appears.
 - Open slots for the first rebuild: badge diameter; ring thickness; row x/y bounds; inter-portrait gap; and clearance to the kill number, counter, and rules. Also record the flash duration/frames and intensity. Fill these from the five-portrait check frame, not from the earlier single-portrait mockup.
@@ -96,7 +102,7 @@ Set these from the match, the current request, and the approved selection for th
 
 - `N`: selected, audited qualifying kill count for this video. It is not fixed at six. The current request/approved selection must settle N; if it does not, ask before editing.
 - For each selected kill: source timestamp, match-order number (`01` through `N`), game kill type/phrase as shown, scoreboard/event check, the player's own-hero portrait audit, and every victim portrait visible on the victim side of that kill's own banner.
-- `NN / N` counter updates in match order. Example only: `01 / 06` through `06 / 06`.
+- `NN / N` counter updates in match order. During a continuous multi-kill sequence it advances as each kill lands, without resetting between kills. Example only: `01 / 06` through `06 / 06`.
 - Match score/result and any score display: read from this video's scoreboard. The approved reference does not establish a separate fixed score graphic or its placement; do not invent one.
 - Hook/payoff copy: English, driven by this video's kill count and hero, using the count plus a two-word payoff as the pattern. The reference phrase `6 KILLS. NO EXIT.` is an example, not fixed copy. The teaser itself is the opening visual hook; frame 0 starts on the in-game kill banner.
 - End question/line: choose for this video's gameplay; `WHO'S NEXT?` is an example, not fixed wording.
