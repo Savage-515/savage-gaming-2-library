@@ -28,11 +28,10 @@ The game's own kill banner shows the killed hero's portrait on the right. Crop t
 Build the hook at the start of the reel from the kill clips themselves, cutting to the moment the game says the kill phrase. Counted footage follows these clip-boundary rules:
 
 - Ordinary single-kill clips remain separate. Each begins 1.5 seconds before its own in-game banner and plays at normal speed through that banner's disappearance.
-- When confirmed consecutive kills form one game multi-kill sequence, Double Kill, Triple Kill, Maniac, or Savage, record the whole sequence as one continuous clip. Begin 1.5 seconds before the sequence's first banner, applying that lead-in once to the sequence, not once per kill. Preserve the real-time kills in event order with no cuts from the first action through the final banner's disappearance.
+- When confirmed consecutive kills form one game multi-kill sequence, Double Kill, Triple Kill, Maniac, or Savage, record the approved sequence as one continuous clip. Start 1.5 seconds before the first kill in that sequence that is already in the approved kill set, not at an earlier unapproved kill. Apply that lead-in once, not once per internal kill. Preserve the selected kills in real time and in event order, without cuts, through the final approved kill banner's disappearance. Never add an unapproved kill to satisfy the sequence rule. If an uncut clip would require including an unapproved kill or omitting an approved one, stop and ask which events are approved.
 - Inside that continuous clip, advance the kill number and current/total counter as each kill lands. Keep portraits already shown and add one portrait for each next victim in order, each with its own flash. Do not reset the panel, counter, or portrait row between kills in the sequence.
 
-This sequence rule overrides separate per-kill clip boundaries only for kills in that multi-kill sequence. Ordinary single kills keep their existing separate-clip treatment.
-
+This sequence rule overrides separate per-kill clip boundaries and per-kill lead-ins only for approved kills within that sequence. Ordinary single kills keep their separate clip and their own 1.5-second lead-in.
 # Rule 4: Cover and game-specific ending
 
 Choose the cover from the most striking moment inside the gameplay. Add a hook word in a professional, creative treatment, use colors that suit the gameplay background, and place a PNG of the hero being played on the cover.
@@ -43,6 +42,10 @@ End the video with a question or line that fits the game. This replaces the on-s
 
 Activate this format when Ahmed sends a match and asks for `kills` or says `نعمل كيلات`. Use the user's supplied match and hero art. Build with Muse. This format is the approved reel-and-cover reference below, not the older v6.4 layout. It has a fixed visual system and per-video values. Do not hard-code the reference reel's six kills, hook, score, kill phrases, or end question.
 
+Fixed across builds: canvas dimensions, panel and cover presentation, the hook structure, and clip-timing rules. The hook form stays an English kill count plus a two-word payoff; its wording and count are video-specific, not fixed copy. Per-video values include the approved audited kill set/count, score, game phrase, exact hook wording, victim portraits, and ending question.
+
+Effective from the next Format 1 build onward, use the multi-kill sequence rule below. Do not retrofit the already approved current video; keep an approved export as-is unless Ahmed explicitly asks for a rebuild.
+
 ### Part A — Fixed visual constants
 
 #### Canvas and sequence
@@ -50,7 +53,7 @@ Activate this format when Ahmed sends a match and asks for `kills` or says `نع
 - Reel canvas: 1080×1920. The reference export is 359/12 fps (29.9167 fps), 25.504 seconds, and 763 frames. These are measured reference metadata; duration is not fixed when the kill count changes.
 - Counted-clip layout: black panel y=0–394 (395 px); full-width gameplay x=0–1079, y=395–1349 (1080×955 px); lower black band y=1350–1919 (570 px).
 - Opening teaser: about 4.5 seconds, with gameplay x=0–1079, y=210–1164 (1080×955 px), and no KILL/counter panel. The first kill banner is already visible on frame 0. The reference teaser beats are about 0.30, 1.80, and 3.30 seconds. Preview up to three distinct selected kills; do not count teaser appearances.
-- Counted clips use Rule 3 boundaries: a single-kill clip begins 1.5 seconds before its own banner; a qualifying multi-kill sequence has one continuous clip with one 1.5-second lead-in before its first banner, no internal cuts, and ends after its final banner disappears. Teaser appearances do not count as full clips.
+- Counted clips use Rule 3 boundaries: ordinary single kills begin 1.5 seconds before their own banner; a qualifying multi-kill sequence begins 1.5 seconds before the first approved kill in that sequence and runs uncut through the final approved banner. Do not add a kill outside the approved set. Stop if no-cut structure and the approved selection cannot both be preserved. Teaser appearances do not count as full clips.
 - Keep the source gameplay moving. Do not freeze or replace it with a still. In the reference, the end line is in the lower black band, not over gameplay; clear it fully at least 2.0 seconds before the final frame and keep gameplay moving afterward.
 
 #### Counted panel geometry and style
@@ -68,7 +71,7 @@ Coordinates below are measured on the 1080×1920 approved reel. Text bounds are 
 
 #### Victim portraits in the panel
 
-- Add a circular portrait cropped from the victim side of that kill's own in-game banner. Which victim portraits appear is a per-video, per-kill value. Keep the circular crop and a coral-red ring as fixed elements.
+- Add a circular portrait cropped from the victim side of that kill's own in-game banner. Which victim portraits appear is a per-video, per-kill value. Keep the circular crop and a coral-red ring as fixed elements, and keep each victim portrait smaller than the kill-number badge. Exact diameter remains open until the five-portrait row is measured.
 - Place the portrait row immediately to the right of the `KILL NN` number, under the `NN / N` counter. The row grows left to right in banner order as each victim appears; do not replace portraits already shown in that clip. During a continuous multi-kill sequence, keep each portrait already shown and append the next victim portrait as each kill lands; each new portrait gets its own flash, and the row does not reset between kills.
 - Size the row for up to five portraits side by side, the design limit. Derive badge size and gaps from the available panel space so all five fit without touching or overlapping the kill number, the counter, or either horizontal rule.
 - Trigger a screen flash when each portrait appears.
@@ -100,7 +103,7 @@ Coordinates below are measured on the 1080×1920 approved reel. Text bounds are 
 
 Set these from the match, the current request, and the approved selection for that video. Do not reuse example values as defaults.
 
-- `N`: selected, audited qualifying kill count for this video. It is not fixed at six. The current request/approved selection must settle N; if it does not, ask before editing.
+- `N`: the single audited count of qualifying kills in the approved kill set for this video. It is not fixed at six. The same `N` must govern the selected kill-event list, the panel counter denominator, the hook count, and the cover count. Do not adjust `N` to fit the edit. If any of these disagree, stop and reconcile the approved event list before publishing.
 - For each selected kill: source timestamp, match-order number (`01` through `N`), game kill type/phrase as shown, scoreboard/event check, the player's own-hero portrait audit, and every victim portrait visible on the victim side of that kill's own banner.
 - `NN / N` counter updates in match order. During a continuous multi-kill sequence it advances as each kill lands, without resetting between kills. Example only: `01 / 06` through `06 / 06`.
 - Match score/result and any score display: read from this video's scoreboard. The approved reference does not establish a separate fixed score graphic or its placement; do not invent one.
