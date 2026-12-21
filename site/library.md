@@ -69,6 +69,20 @@ Coordinates below are measured on the 1080×1920 approved reel. Text bounds are 
 - Long coral rule: about x=120–890, y=345–348 (771×4 px).
 - The panel fields transition between kills; sampled frames show the white `KILL` and counter remaining while the sequence number and phrase briefly disappear. Keep the change animated, not as a frozen panel. Exact transition timing/easing is an open slot to measure on a build.
 
+#### Kill counter roll
+
+The counter never cuts to its new value. Every increment rolls, and the value rolls in the same typeface, size, weight and colour it rests in. Reference build: `k6v17_send-4a4be29c.mp4`. Applies to every Format 1 build.
+
+- Duration is 0.30 s (9 frames at 30 fps), measured from the frame the counter changes.
+- The roll is upward: the outgoing value lifts out of the top of the counter's box while the incoming value rises from below the box into the resting position.
+- Easing is ease-out, progress eased as `1 - (1 - p)^2`, where `p` is the linear fraction of the 0.30 s. The number decelerates into place; it never overshoots and never bounces.
+- The digits are clipped to the counter's box. Nothing spills over the rule above or the phrase below.
+- Only the number that changes moves. The other counter, the `KILL` label, the lockup, the rules and every other element on the band stay perfectly still.
+- The death beat's increment rolls like any other. There is no exception for the first change in the clip.
+- Any secondary tally on the same band (the `01 / 06` style counter) rolls on its own increment, independently, with the same 0.30 s and the same easing. Two counters changing at once roll together, each keeping its own value.
+- Build it by drawing the outgoing and incoming values into a box the height of the counter, offset vertically by the eased progress, then compositing that box onto the band. Never animate the whole block. Box height clears the digits with a few pixels above and below so the roll reads as a roll and not as a squash.
+- Proof: `f1_roll_proof.mp4`, 1.5 s, 1080x400, the top band of the reference reel with the counter region re-rendered so the number rolls `01` to `02` at 0.80 s into the clip. Same coral as the source, sampled at RGB(200, 96, 88).
+
 #### Victim portraits in the panel
 
 - Add a circular portrait cropped from the victim side of that kill's own in-game banner. Which victim portraits appear is a per-video, per-kill value. Keep the circular crop and a coral-red ring as fixed elements, and keep each victim portrait smaller than the kill-number badge. Exact diameter remains open until the five-portrait row is measured.
@@ -149,3 +163,155 @@ Before any rendered MP4 or cover leaves the build, complete every numbered check
 22. **Check sheet and delivery files.** Verify the MP4, cover PNG, and check sheet are present. Fill every checklist line with frame/time checked and PASS, FAIL, or UNVERIFIED; include N, counter, each selected-kill audit, last ten frames, first frame where the end line is fully gone, last frame and gap, plus stillness scan method/threshold, longest run, time/location, final-tail result, and actual measurements. **Fail if:** an output is missing, a checklist line is blank/skipped, evidence/timestamps or required measurements are missing, or any line is FAIL/UNVERIFIED. Do not release the file until fixed or the unsatisfied rule is escalated. **Frame/time checked:** `____`; **result:** `PASS / FAIL / UNVERIFIED`.
 23. **Unsettled values; never invent.** The library does not yet settle exact portrait diameter, ring thickness, row coordinates/gaps/clearances, flash duration/intensity, panel-transition timing/easing, exact font family/size/weight, exact panel-coral match, or final cover-hero bounds. Compare visually with the reference, measure and record actual build values where possible, and label unresolved values OPEN/UNVERIFIED. **Fail if:** any open value is guessed and treated as fixed, or an unresolved value that affects correctness is silently passed instead of marked and escalated. **Frame/time checked:** `____`; **result:** `PASS / FAIL / UNVERIFIED`.
 24. **Captions and hashtags.** Inspect the format entry and delivered video package for captions or hashtags added as part of this format. **Fail if:** captions or hashtags are added to the Format 1 library entry. **Frame/time checked:** `____`; **result:** `PASS / FAIL / UNVERIFIED`.
+
+## Format 2: The Debt
+
+**Status: frozen.** This sheet is the contract for the format. The reference result is `final_v13.mp4`. Nothing in this sheet, and nothing in a build that follows it, changes again without Ahmed's word. If a new match makes something in here impossible, stop and ask; do not improvise a variation.
+
+Working name while it was built: "Format 2: Revenge". Same format, renamed. Any older note using that name refers to this sheet.
+
+### What this format is, and when to activate it
+
+Use it when Ahmed sends a match and wants the revenge cut: one death he took, then every kill he made on that same opponent, closed on a line.
+
+The death opens the video and carries the THE DEBT card. The kills follow in match order, including any kill on that enemy that happened earlier in the match than the death. The video is not a match-state record, it is a story, so the death leads.
+
+It is a separate format from Format 1 (Kills), not a variant of it. Format 1 is the base: everything outside the rules in this sheet is taken from Format 1 unchanged, including its kill-counter roll rule, which is repeated here so a builder needs only this sheet.
+
+### Reference result (frozen)
+
+`final_v13.mp4` - 1080x1920, 30 fps, 607 frames, 20.233 s, H.264 CRF 17 preset medium, yuv420p, 18.81 MB, 7.44 Mbps, AAC stereo game audio. Three kill events on the enemy, the pair of back-to-back banners counted once. Ends 03 / 01.
+
+Any build that claims to match this format must pass the acceptance checks at the bottom of this sheet.
+
+### Part A — Fixed visual constants
+
+#### Canvas, timing, structure
+
+- Canvas 1080x1920, 30 fps, CRF 17.
+- Top panel y=0-394, warm dark gradient sampled row by row from the Format 1 build, never pure black.
+- Gameplay band 1080x955 at x=0, y=395, running y 395-1350 edge to edge.
+- Bottom band y=1350-1919, pure black.
+- Open at least 1.5 s before the first in-game banner, so frame 0 is never a banner.
+- Hard cuts between segments with nothing printed over them. No divider card, no "MY TURN" flip.
+- Segment order: the death first, then every kill on that enemy in match order. The cut is assembled as a clean concat of source segments, then every timing below is measured on the assembled cut at its true frame rate.
+
+#### Game layer
+
+- One layer only: no blurred background, no duplicate, no offset.
+- Crop the source to 814x720 centred (x=393 of a 1600-wide frame), scale to 1080x955, place at x=0, y=395. The band runs y 395-1350, edge to edge.
+- Never place the whole landscape frame: scaling 1600x720 to 1080 wide letterboxes the band to about 486 px and halves the bitrate.
+- Must touch x=0 and x=1079 with zero black on either side at every gameplay row.
+- Cut each segment clean from the source with nothing baked in. Re-using an earlier render as the base doubles every element it already carried.
+
+#### Top panel: the gradient plate
+
+- Build the plate by sampling a Format 1 frame row by row, taking the median across a clean column range that avoids the lockup, the rules and the counters (x=700-1050 was used), then adding a flat +4 to every channel. CRF 17 crushes tones this dark by about 5, and the lift lands the render within 3 levels of the reference.
+- Interpolate linearly between sampled rows, then lift. Sampled rows (Format 1 frame, before the lift), as y: R,G,B:
+  - 0: 19,5,3
+  - 10: 19,6,3
+  - 65: 18,5,2
+  - 120: 13,2,1
+  - 175: 9,2,1
+  - 230: 8,1,1
+  - 285: 6,1,0
+  - 340: 3,1,0
+- Reference values in the rendered v13 frame at x=1000: y=10 (22,9,6), y=175 (12,5,3), y=340 (6,4,2). These are the plate plus the +4 lift plus codec. Report the sampled values at y=10, 175 and 340 in any build report.
+- The plate is a full 1080x395 image, never a solid fill and never pure black.
+
+#### Top panel: the lockup overlay
+
+- The whole top panel is one supplied image, `panel_base.png` (1080x395, black background), pasted at 0:0 over the plate with a lighter blend (`lighter`), so its black lets the plate through. Never rebuild the lockup or rules from parts, never scale or move them.
+- Inside it: lockup x=119-504, y=48-135; thin coral rule y=141-143, x=120-890; long coral rule y=344-349, x=120-891.
+- Everything above y=48 and below y=349 stays black.
+
+#### Between the two rules, drawn on top
+
+- Two portrait circles, 130 px diameter with the coral ring, the pair centred on x=540, vertical centre y=240 (they span y=175-305). Hero left at centre x=410, enemy right at centre x=670, so the centres sit 260 apart.
+- A short coral dash, 24x5, centred between them at (540, 240).
+- Portraits come from official hero art at native resolution, never from an upscaled crop of the gameplay. Name the hero and the source file in the build report.
+- One kill counter beside each portrait, cap height 52 (font size 52), gold #F5E3A8, digits resting on baseline y=256, vertically centred on y=240. Left counter right-aligned to x=317, right counter left-aligned at x=763, each 26 px clear of its own circle. Counter box height 72, digits clipped to it.
+- Counters count what the video shows, not the match state. Both read 00/00 until the death lands. At the death the right counter goes to 01 and the left stays 00. The left then increments once per kill event on that enemy. The reference build runs 00/00, then 00/01 at the death, then 01/01, 02/01 across the banner pair, 03/01 to the end. No denominator.
+- Phrase line: centred on x=540, font size 26, wide tracking (3 px between characters), cap height 19, baseline y=330, warm off-white gold #F5E3A8. Its cap top sits at 311, clear of the circles' 305, so a black band separates them.
+- Panel coral **#CA6059**, sampled off Format 1 at 6.5 s: counter digit RGB(202,96,89), small dash accent RGB(199,100,92), long rule RGB(189,100,98) (dimmer only because it is anti-aliased against black). Use the sampled value; never pick a red by eye. The Format 1 roll proof re-rendered the same block at RGB(200,96,88); the 2-level spread is codec noise, #CA6059 is canonical.
+
+#### Typography
+
+- Phrase line: DejaVu Sans Condensed Bold at 26 px, tracking 3 px, colour #F5E3A8 (and #CA6059 for the paired phrase).
+- Counters and the bottom-band cards: DejaVu Sans Bold, counters 52 px, cards 84 px.
+- The library-wide font decision is still open (Part C). A builder who does not use these exact faces will not land on the reference result; if the library changes the face, every build changes together and this sheet is revised with it.
+
+#### Type and effects
+
+- Every phrase and the closing line type on left to right at a steady character rate, 0.45 s for the full word, no caret, once when it changes, then hold.
+- The first character is drawn on the banner frame itself, not one frame later, or the kill-moment frame shows an empty band.
+- A lone phrase also rises 22 px into place from below its baseline over the same 0.45 s, ease out.
+- The band is cleared every frame, never accumulated. Normally one phrase is on screen: the last one whose start time has passed.
+- **Back-to-back banners on the same victim share the line.** When two banners land on the same enemy inside about two seconds, the line carries both phrases as a pair: the first in the normal cream, the second in coral #CA6059 immediately beside it on the same baseline, a 32 px gap between them, the pair centred on x=540. The first phrase appears alone on its own banner frame; when the second banner arrives, it eases left by half the added width over the same 0.45 s (ease out) while the second phrase types in from its own slot, so the line grows rather than swapping. The coral phrase does not rise; it types in place on the line. The pair holds until the next kill replaces it. Everything returns to the single-phrase rule for the next kill.
+- **Counter roll (shared with Format 1).** The counter never cuts to its new value. Every increment rolls:
+  - 0.30 s (9 frames at 30 fps) from the frame the counter changes.
+  - Upward: the outgoing value lifts out of the top of the box while the incoming rises from below into the resting position.
+  - Ease out, progress eased as `1 - (1 - p)^2`. It decelerates into place, never overshoots, never bounces.
+  - Digits are clipped to the counter's box; nothing spills onto the rule above or the phrase below.
+  - Only the number that changes moves. The other counter, the lockup, the rules and everything else on the band stay perfectly still.
+  - The death's increment rolls like any other; no exception for the first change in the clip.
+  - Any secondary tally on the band rolls on its own increment, independently, same duration and easing.
+  - Build it by drawing both values into a box the height of the counter, offset by the eased progress, then compositing that box onto the band. Never animate the whole block.
+- At each kill the scorer's circle pulses 1.00 to 1.12 and back inside 0.3 s (10 frames: rise over the first 45%, fall over the rest, ease out both ways), ring travelling with it, the other circle still.
+- At each kill the whole frame lifts white for 3 frames: 18%, 11%, 5%. At the hero's own death use 12% for the first frame instead of 18%, because there the enemy scored.
+
+#### Bottom band
+
+- Social row: lift the band straight out of the Format 1 build, crop x=270-810 by y=1380-1450 (540x70), one source frame per output frame, composite back at (270,1380). That carries Format 1's icons, sharpness and handle wave. Never redraw, rescale or re-cut it. Check it at 2x zoom before delivering.
+- THE DEBT is an opening card in the same spot: 84 px, baseline 1700, centred, gold #F5E3A8, fading in over 0.55 s at the death rather than typing, with a 260x3 coral rule under it at y=1728. It holds continuously from the death until the closing line takes its place, so the debt stays visible while the counter climbs.
+- Closing line is an end card: 84 px, baseline 1700, centred, gold #F5E3A8, typed and risen the same way, with a 260x3 coral rule expanding under it as it finishes (from 75% of the typing progress). It appears after the final kill banner has cleared and the video ends on it.
+
+#### Audio
+
+- Game audio from the cut, AAC 192 kbps stereo. No music, no voice, no added sound effects.
+
+### Part B — Per-video values
+
+- Event timestamps: the death, then every kill on that enemy in match order, including any that happened before the death.
+- Portraits: the played hero and the victim, from official art.
+- Phrases: one per kill segment, taken from that banner's own text. The death segment carries no phrase, only the THE DEBT card.
+- Counts: the number of kill events on that enemy, counted from 01 at the first kill in the cut and ending on the true total. A pair of back-to-back banners on the same victim counts once.
+- Closing words.
+
+### Part C — OPEN (library-wide, not invented per build)
+
+1. Closing-line wording. "DEBT PAID" is the reference build's placeholder, not fixed copy.
+2. Library-wide font family, size and weight. The reference build's faces are named above so a cold build can match v13; if the library settles a different face, revise this sheet rather than varying per video.
+3. Enemy portrait source when no official art exists for the skin played.
+
+### Build procedure for a cold build
+
+1. Assemble the cut: clean source segments, death first, then kills in match order, at 30 fps. Record the frame index and time of every banner start on the assembled cut, measured at the source's true frame rate (a 359/12 = 29.9167 fps source drifts a frame every 30 s).
+2. Build the base plate PNG: gradient from the sampled rows plus the +4 lift, lighter-blend `panel_base.png` over it, paste the two portrait circles at (345,175) and (605,175), draw the 24x5 coral dash at (528,238)-(551,242).
+3. Build the text layers: a 1080x140 layer placed at y=200 carrying the counters and the phrase line (baseline y=330 is 130 down into it), and a 1080x170 layer placed at y=1580 carrying THE DEBT card and the closing line (baseline y=1700 is 120 down into it). Both as alpha video at 30 fps, full length, one frame per output frame.
+4. Build one pulse clip per kill: 220x220 alpha frames, the scorer's circle scaled 1.00 to 1.12 and back over 10 frames, placed at (centre-110, 130), enabled for 0.33 s from that kill's time.
+5. Composite in this order: social strip, base plate PNG, text layer 1, text layer 2, the pulse clips, then the flash frames. Encode CRF 17 preset medium, yuv420p, 30 fps, audio from the cut at AAC 192k.
+
+### Acceptance checks - the build matches only if all of these pass
+
+1. **Canvas and bands.** 1080x1920, 30 fps. Rendered frame rows: non-black from y=395 to y=1350, zero at 394 and 1351; x=0 and x=1079 have no black at any gameplay row; y=0-394 is the plate, never pure black; y=1350-1919 pure black except the social row and the card.
+2. **Panel registration.** Render one frame and put the panel beside `panel_base.png` at 1:1. The lockup, both coral rules and the dash must land on the same pixels.
+3. **Plate.** Sample the render at x=1000 at y=10, 175, 340 and report the values against (22,9,6), (12,5,3), (6,4,2). Each channel within 3.
+4. **Circles and counters.** Circles 130 px at centres (410,240) and (670,240). Counter digits 52 px gold, right counter left-aligned at x=763, left counter right-aligned at x=317, both on baseline y=256.
+5. **Phrase timing.** Pull the exact frame of each banner start and the frame after it. The first character of that phrase is present on the banner-start frame, and the band carries no stale phrase from the previous segment.
+6. **Pair rule.** On a same-victim pair, pull six consecutive frames across the join: the cream phrase alone, then the coral phrase appearing beside it with a constant 32 px gap while the pair re-centres, then both settled and centred on 540. No frame where the two phrases touch or overlap.
+7. **Counter roll.** Pull 9 consecutive frames from an increment: the outgoing value lifts out of the box, the incoming rises in, both clipped, ease out, 0.30 s, and only that one counter moves.
+8. **Counts.** The counter increments once per kill event. On a same-victim pair it does not move at the second banner. Final value equals the number of kill events on that enemy.
+9. **Pulse and flash.** The scorer's circle reaches 1.12 and returns within 0.3 s, ring with it, the other circle still. The flash runs 3 frames at 18/11/5%, or 12/11/5% at the death.
+10. **Social row.** At 2x zoom it matches the Format 1 strip frame for frame, including the handle wave. No redraw, no rescale, no re-compress.
+11. **Cards.** THE DEBT fades in at the death over 0.55 s and holds; the closing line types in after the last banner has cleared and the video ends on it with its rule expanded to 260 px.
+12. **Audio.** Game audio only, no music, no added effects.
+13. **Encode.** CRF 17, state the match source resolution in the report: a 1600x720 source is a 1.33x upscale into the 955-tall band.
+
+### Method notes - reading the match
+
+- Identify heroes by reading the kill banners at 220 px zoom: the left portrait is the killer, the right is the victim, and the ring colour gives the team (teal ours, red theirs). Automated matching of banner portraits against hero icons is not reliable and must not be used for a tally.
+- Do not judge ring colour at 48 px: the banner's red panel bleeds into the ring and turns an ally into an enemy. At 220 px the faces separate cleanly.
+- A banner shows only the final victim of a multi-kill, so a kill on the target inside a double or triple will not appear in one. Say so rather than implying the banner tally is exhaustive.
+- Count per kill event, not per banner. Back-to-back banners on the same victim are one kill: the pair in the reference build sits 1.64 s apart on the same enemy and increments the counter once. Keep both banners in the footage and keep both phrases typing, because that is what the game showed; only the counter stops double-counting.
+- Do not add captions or hashtags to this format entry.
