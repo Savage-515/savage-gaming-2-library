@@ -46,6 +46,17 @@ Fixed across builds: canvas dimensions, panel and cover presentation, the hook s
 
 Effective from the next Format 1 build onward, use the multi-kill sequence rule below. Do not retrofit the already approved current video; keep an approved export as-is unless Ahmed explicitly asks for a rebuild.
 
+### v0.11 style update — approved by Ahmed 22 December 2026 (reference: "6 Kills and No Exit | MLBB", https://youtube.com/shorts/UO8Kb-qnjGU)
+
+This update is authoritative where it differs from older text below.
+
+- **Mobile Legends logo/lockup correct in every scene.** Teaser: centered lockup at top — S logo + "SAVAGE" white + "GAMING" coral (#D45F55), "MOBILE LEGENDS" orange small centered under it, thin dark-red divider y~172 x120-960. Counted scene: same lockup upper left (logo x~120, "SAVAGE" white + "GAMING" coral ~34px, "MOBILE LEGENDS" orange ~20px under SAVAGE, dark-red divider y=140-143 x120-891). Use the supplied/extracted lockup asset; never a wrong, redrawn, or misplaced logo in any scene.
+- **Hook:** opens on a kill banner, frame 0 sharp, hook fully opaque: English kill count + two-word payoff, GOLD (#E8BE5A), bold, centered in lower band y~1610, stays through the ~4.5s teaser, gone by teaser end.
+- **Victim portraits at the top beside the counter (جنب العداد).** Row immediately left of the `NN / NN` counter, same top zone (y~158, diameter 64px, 10px gaps), one per kill in banner order, accumulating, coral ring, white flash ring on arrival. Each portrait is cropped tight from the RIGHT side of its own kill banner (our hero is on the LEFT) and enlarged so the face FILLS its circle edge to edge — no background margin inside the circle.
+- **Effects (Muse developments, approved):** animated counter punch/roll on each kill (0.30s ease-out, only the changing number moves); victim portrait flash on arrival; DANGER meter in the lower band under the social row (fight-intensity based, rises around each kill — not a true HP readout); 0.5x slow-motion ~1s on the final kill only, then back to speed; 5% zoom punch ~0.4s on each kill-banner moment without breaking framing; loop-friendly ending flowing back to the teaser fight.
+- **Ending question:** GOLD bold centered in lower band y~1610 (e.g. "WHO'S NEXT?"), appears in last ~3.5s, fully gone at least 2.3s before the final frame, gameplay still moving after it.
+- Canvas/framing, clip boundaries, kill audit, audio (game only, no music), quality law (one generation, CRF15, preset slow, lanczos, audio 256k), separate cover, and frame check below remain in force.
+
 ### Part A — Fixed visual constants
 
 #### Canvas and sequence
@@ -86,7 +97,7 @@ The counter never cuts to its new value. Every increment rolls, and the value ro
 #### Victim portraits in the panel
 
 - Add a circular portrait cropped from the victim side of that kill's own in-game banner. Which victim portraits appear is a per-video, per-kill value. Keep the circular crop and a coral-red ring as fixed elements, and keep each victim portrait smaller than the kill-number badge. Exact diameter remains open until the five-portrait row is measured.
-- Place the portrait row immediately to the right of the `KILL NN` number, under the `NN / N` counter. The row grows left to right in banner order as each victim appears; do not replace portraits already shown in that clip. During a continuous multi-kill sequence, keep each portrait already shown and append the next victim portrait as each kill lands; each new portrait gets its own flash, and the row does not reset between kills.
+- Place the portrait row at the top beside the `NN / N` counter, immediately left of it (v0.11); each portrait fills its circle edge to edge. The row grows left to right in banner order as each victim appears; do not replace portraits already shown in that clip. During a continuous multi-kill sequence, keep each portrait already shown and append the next victim portrait as each kill lands; each new portrait gets its own flash, and the row does not reset between kills.
 - Size the row for up to five portraits side by side, the design limit. Derive badge size and gaps from the available panel space so all five fit without touching or overlapping the kill number, the counter, or either horizontal rule.
 - Trigger a screen flash when each portrait appears.
 - Open slots for the first rebuild: badge diameter; ring thickness; row x/y bounds; inter-portrait gap; and clearance to the kill number, counter, and rules. Also record the flash duration/frames and intensity. Fill these from the five-portrait check frame, not from the earlier single-portrait mockup.
