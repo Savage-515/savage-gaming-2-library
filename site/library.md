@@ -369,3 +369,33 @@ Everything else in this sheet is mechanical: a builder holding only this sheet a
 - A banner shows only the final victim of a multi-kill, so a kill on the target inside a double or triple will not appear in one. Say so rather than implying the banner tally is exhaustive.
 - Count per kill event, not per banner. Back-to-back banners on the same victim are one kill: the pair in the reference build sits 1.64 s apart on the same enemy and increments the counter once. Keep both banners in the footage and keep both phrases typing, because that is what the game showed; only the counter stops double-counting.
 - Do not add captions or hashtags to this format entry.
+
+## Format 3: Kills — Reference Style + Effects (v7 final)
+
+Approved by Ahmed 22 December 2026. Reference style: "6 Kills and No Exit | MLBB" (https://youtube.com/shorts/UO8Kb-qnjGU), watched frame-by-frame to the end. First approved build: `kills-2026-12-23-v7.mp4` (25.5s, 1080x1920, 30fps; final base fight Instant Kill -> Double Kill -> Triple Kill; hook "3 KILLS. TEAM WIPED."). This format captures ALL final edits that produced v7. Where Format 3 differs from Format 1, Format 3 governs.
+
+### Fixed style (exact reference specs)
+
+- Canvas 1080x1920. Teaser ~4.5s: gameplay y=210-1164 (1080x955), no KILL/counter panel, first kill banner visible on frame 0. Counted scene: black panel y=0-394, gameplay y=395-1349 (1080x955, center crop, lanczos), lower black band y=1350-1919.
+- Lockup/logo: SAVAGE GAMING + Mobile Legends badge extracted as the actual asset from reference frames, background keyed out — never text-rendered, redrawn, clipped, or boxed. Teaser: centered at top, orange two-line MOBILE LEGENDS badge under it. Counted: full lockup upper-left with small badge under SAVAGE, dark-red divider y=140-143 x=120-891, no visible black rectangle around it. Logo correct in EVERY scene.
+- Panel: short coral rule x=121-206 y=174-180; long coral rule x=120-890 y=345-348; coral token #D45F55. `KILL` white x=129-330 y=210-274; sequence number coral x=363-456; kill phrase uppercase pale yellow y~314. Counter `NN / NN` muted rose upper-right x=760-882 y=175-203.
+- Social row lower band y=1398-1435, extracted real brand icons (never drawn glyphs — no music-note TikTok, no outline Instagram, no plain "f"): YouTube x=284-317, TikTok x=346-379, Instagram x=408-441, Facebook x=470-503 (~34px each, 62px pitch), coral divider x=530, extracted handle `@Savagegaming.515` x=560-793 with handle wave animation in the teaser.
+
+### Effects (all approved, all required)
+
+- **Hook:** English kill count + two-word payoff, GOLD (#E8BE5A) bold ~36px centered lower band y~1624, sharp/opaque/readable on FRAME 0 (Ahmed's frame-0 rule governs over the reference's 0.35s delay), fades 1.85-2.0s, gone by 2.0s. Opens on a kill banner of Ahmed's own hero.
+- **Victim portraits:** top of panel beside the `NN / NN` counter (جنب العداد), row immediately left of counter, diameter 64px, 10px gaps, coral ring. Each portrait cropped tight from the RIGHT side of its own kill banner (our hero is on the LEFT) and enlarged so the face FILLS its circle edge to edge — no background margin, no double ring. Accumulate in banner order, never reset; white flash ring + screen flash on arrival.
+- **Animated counter:** shows the UPCOMING kill number during the approach (never rolls backward at the kill); rolls 0.30s ease-out `1-(1-p)^2`, clipped to its box, only the changing number moves, both counters roll together; then punches (scale 1.35 -> 1.0) at each kill.
+- **Number/phrase timing:** kill number and phrase typewriter in at the banner, stay ~2s, hide after ~2.2s leaving `KILL` alone. Never permanent, never instant-on.
+- **DANGER meter:** lower band under the social row, from teaser end to final frame, peaks around each kill. Fight-intensity based — NOT a true HP readout; say so honestly in every report.
+- **Slow-motion:** 0.5x for ~1s into the final kill banner only, audio tempo-matched, then back to speed.
+- **Zoom punch:** 5% gameplay zoom (gaussian pulse, sigma ~0.18s) centered on each kill-banner moment, without breaking framing.
+- **Loop ending:** final seconds flow back toward the teaser fight; gold ending question (e.g. "WHO'S NEXT?") ~40px centered lower band in last ~3.5s, fully gone at least 2.3s before the final frame, gameplay still moving after it.
+
+### Rules that remain in force
+
+- Kill audit: only Ahmed's own hero kills count (his portrait LEFT of banner); victim RIGHT; monsters/Turtle/Lord/towers never count; never pad with an unapproved kill; no repetition of kills already published.
+- Game audio only, no music. Quality law: one generation from the match, CRF 15, preset slow, lanczos, audio 256k, no re-encode.
+- Cover separate image, never burned in (YouTube thumbnail; TikTok/Instagram chosen frame; Facebook picks its frame).
+- Frame check every build: stillness scan (freezedetect, no frozen segment >=1s), frame 0 inspected (hook readable, banner visible), top panel and lower band inspected at zoom against the reference.
+- Stated limitations: font family matched to measured glyph bounds (DejaVu Sans Bold; reference font unknown); DANGER meter is intensity-based, not true HP.
