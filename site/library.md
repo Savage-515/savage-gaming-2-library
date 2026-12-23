@@ -44,6 +44,8 @@ End the video with a question or line that fits the game. This replaces the on-s
 
 > **VICTIM PORTRAIT RULE (every format, confirmed by Ahmed 23 December 2026):** In the in-game kill banner, Ahmed's own hero portrait is on the **LEFT** end and the victim portrait is on the **RIGHT** end. A kill counts **only** when Ahmed's hero portrait is on the LEFT; a coloured team ring alone is not proof. Crop the victim portrait from the **RIGHT end of that kill's own banner** and place it in the panel circle beside the counter, enlarged so the victim's face **fills the whole circle edge to edge** — no background margin inside the circle. **Measure the banner's vertical centre on the actual source frame for every source** before cropping; never reuse a y-coordinate from another recording (example: the 23 December 2026 highlights source banner centre was y≈161, not y=112 — cropping at y=112 captured background above the banner). **Visually verify every crop** at zoom before building: it must show the victim hero's face, not background, scenery, HUD, or the area above/below the banner. If any crop fails this check, re-measure and re-crop; do not build or deliver with an unverified portrait.
 
+> **COVER-MERGED RULE (every format, Ahmed 23 December 2026):** The cover is merged into the video itself as its **first frame** (frame 0), so every platform's auto thumbnail IS the cover — this avoids YouTube's custom-thumbnail identity verification. This **supersedes** the old separate-cover rule (21 December 2026: cover never burned in, YouTube custom thumbnail, TikTok/Instagram chosen frame). Still also deliver the cover as a separate image file. The cover frame is a single opening frame only; gameplay/hook follows immediately after it.
+
 Activate this format when Ahmed sends a match and asks for `kills` or says `نعمل كيلات`. Use the user's supplied match and hero art. Build with Muse. This format is the approved reel-and-cover reference below, not the older v6.4 layout. It has a fixed visual system and per-video values. Do not hard-code the reference reel's six kills, hook, score, kill phrases, or end question.
 
 Fixed across builds: canvas dimensions, panel and cover presentation, the hook structure, and clip-timing rules. The hook form stays an English kill count plus a two-word payoff; its wording and count are video-specific, not fixed copy. Per-video values include the approved audited kill set/count, score, game phrase, exact hook wording, victim portraits, and ending question.
@@ -59,7 +61,7 @@ This update is authoritative where it differs from older text below.
 - **Victim portraits at the top beside the counter (جنب العداد).** Row immediately left of the `NN / NN` counter, same top zone (y~158, diameter 64px, 10px gaps), one per kill in banner order, accumulating, coral ring, white flash ring on arrival. Each portrait is cropped tight from the RIGHT side of its own kill banner (our hero is on the LEFT) and enlarged so the face FILLS its circle edge to edge — no background margin inside the circle.
 - **Effects (Muse developments, approved):** animated counter punch/roll on each kill (0.30s ease-out, only the changing number moves); victim portrait flash on arrival; DANGER meter in the lower band under the social row (fight-intensity based, rises around each kill — not a true HP readout); 0.5x slow-motion ~1s on the final kill only, then back to speed; 5% zoom punch ~0.4s on each kill-banner moment without breaking framing; loop-friendly ending flowing back to the teaser fight.
 - **Ending question:** GOLD bold centered in lower band y~1610 (e.g. "WHO'S NEXT?"), appears in last ~3.5s, fully gone at least 2.3s before the final frame, gameplay still moving after it.
-- Canvas/framing, clip boundaries, kill audit, audio (game only, no music), quality law (one generation, CRF 12, preset slow, lanczos, audio 256k), separate cover, and frame check below remain in force.
+- Canvas/framing, clip boundaries, kill audit, audio (game only, no music), quality law (one generation, CRF 12, preset slow, lanczos, audio 256k), cover merged as first frame, and frame check below remain in force.
 
 ### Part A — Fixed visual constants
 
@@ -120,7 +122,7 @@ The counter never cuts to its new value. Every increment rolls, and the value ro
 - Use the supplied hero art overlapping the gameplay strip and the Savage Gaming mark at bottom-left. Keep supplied brand art intact. Do not add a platform row or handle to the cover; neither appears in the approved cover.
 - The raster shows a heavy uppercase sans style, but does not identify a font family. Do not substitute a font from the older library.
 
-**Cover application:** the cover is never burned into the head of the video. The video opens on the action - the hook decides reach, and a title card at the head costs the first second on every platform. YouTube takes the cover PNG as its custom thumbnail. TikTok and Instagram take a frame chosen from the video itself, at the moment that reads best. Facebook picks its own frame and he swaps it in the app afterwards. Decided 21 December 2026.
+**Cover application (Ahmed 23 December 2026, supersedes 21 December 2026):** the cover is merged into the video as its first frame (frame 0), so the auto thumbnail on every platform is the cover and no YouTube custom-thumbnail verification is needed. Still deliver the cover PNG as a separate file too.
 
 #### Type and color slots
 
@@ -185,6 +187,8 @@ Before any rendered MP4 or cover leaves the build, complete every numbered check
 
 > **VICTIM PORTRAIT RULE (every format, confirmed by Ahmed 23 December 2026):** In the in-game kill banner, Ahmed's own hero portrait is on the **LEFT** end and the victim portrait is on the **RIGHT** end. A kill counts **only** when Ahmed's hero portrait is on the LEFT; a coloured team ring alone is not proof. Crop the victim portrait from the **RIGHT end of that kill's own banner** and place it in the panel circle beside the counter, enlarged so the victim's face **fills the whole circle edge to edge** — no background margin inside the circle. **Measure the banner's vertical centre on the actual source frame for every source** before cropping; never reuse a y-coordinate from another recording (example: the 23 December 2026 highlights source banner centre was y≈161, not y=112 — cropping at y=112 captured background above the banner). **Visually verify every crop** at zoom before building: it must show the victim hero's face, not background, scenery, HUD, or the area above/below the banner. If any crop fails this check, re-measure and re-crop; do not build or deliver with an unverified portrait.
 
+> **COVER-MERGED RULE (every format, Ahmed 23 December 2026):** The cover is merged into the video itself as its **first frame** (frame 0), so every platform's auto thumbnail IS the cover — this avoids YouTube's custom-thumbnail identity verification. This **supersedes** the old separate-cover rule (21 December 2026: cover never burned in, YouTube custom thumbnail, TikTok/Instagram chosen frame). Still also deliver the cover as a separate image file. The cover frame is a single opening frame only; gameplay/hook follows immediately after it.
+
 **Status: frozen.** This sheet is the contract for the format. Two reference results, both frozen: the video `final_v14.mp4` and the cover `the-debt-cover-final.png`, accepted by Ahmed on 21 December 2026. Nothing in this sheet, and nothing in a build that follows it, changes again without Ahmed's word. If a new match makes something in here impossible, stop and ask; do not improvise a variation.
 
 Working name while it was built: "Format 2: Revenge". Same format, renamed. Any older note using that name refers to this sheet.
@@ -228,7 +232,7 @@ The Debt's own cover content:
 12. VS between the two figures, made of fire: hot yellow-white core running the centre of each stroke, orange through the body, deep red at the outer edge, hotter at the base than at the top, flame tongues rising off the letterforms, a soft red glow behind. It must read as the letters V and S at a glance: dial the fire back until the word is legible first and fire second. Accepted cover: 200 px, ink box 283x151 at (310, 1116), centred on x=452.
 13. The cover is one image. No variants, no alternate titles.
 
-**Cover application:** the cover is never burned into the head of the video. The video opens on the action - the hook decides reach, and a title card at the head costs the first second on every platform. YouTube takes the cover PNG as its custom thumbnail. TikTok and Instagram take a frame chosen from the video itself, at the moment that reads best. Facebook picks its own frame and he swaps it in the app afterwards. Decided 21 December 2026.
+**Cover application (Ahmed 23 December 2026, supersedes 21 December 2026):** the cover is merged into the video as its first frame (frame 0), so the auto thumbnail on every platform is the cover and no YouTube custom-thumbnail verification is needed. Still deliver the cover PNG as a separate file too.
 
 ### Part A — Fixed visual constants
 
@@ -380,6 +384,8 @@ Everything else in this sheet is mechanical: a builder holding only this sheet a
 
 > **VICTIM PORTRAIT RULE (every format, confirmed by Ahmed 23 December 2026):** In the in-game kill banner, Ahmed's own hero portrait is on the **LEFT** end and the victim portrait is on the **RIGHT** end. A kill counts **only** when Ahmed's hero portrait is on the LEFT; a coloured team ring alone is not proof. Crop the victim portrait from the **RIGHT end of that kill's own banner** and place it in the panel circle beside the counter, enlarged so the victim's face **fills the whole circle edge to edge** — no background margin inside the circle. **Measure the banner's vertical centre on the actual source frame for every source** before cropping; never reuse a y-coordinate from another recording (example: the 23 December 2026 highlights source banner centre was y≈161, not y=112 — cropping at y=112 captured background above the banner). **Visually verify every crop** at zoom before building: it must show the victim hero's face, not background, scenery, HUD, or the area above/below the banner. If any crop fails this check, re-measure and re-crop; do not build or deliver with an unverified portrait.
 
+> **COVER-MERGED RULE (every format, Ahmed 23 December 2026):** The cover is merged into the video itself as its **first frame** (frame 0), so every platform's auto thumbnail IS the cover — this avoids YouTube's custom-thumbnail identity verification. This **supersedes** the old separate-cover rule (21 December 2026: cover never burned in, YouTube custom thumbnail, TikTok/Instagram chosen frame). Still also deliver the cover as a separate image file. The cover frame is a single opening frame only; gameplay/hook follows immediately after it.
+
 Approved by Ahmed 22 December 2026. Reference style: "6 Kills and No Exit | MLBB" (https://youtube.com/shorts/UO8Kb-qnjGU), watched frame-by-frame to the end. First approved build: `kills-2026-12-23-v7.mp4` (25.5s, 1080x1920, 30fps; final base fight Instant Kill -> Double Kill -> Triple Kill; hook "3 KILLS. TEAM WIPED."). This format captures ALL final edits that produced v7. Where Format 3 differs from Format 1, Format 3 governs.
 
 ### Fixed style (exact reference specs)
@@ -404,13 +410,15 @@ Approved by Ahmed 22 December 2026. Reference style: "6 Kills and No Exit | MLBB
 
 - Kill audit: only Ahmed's own hero kills count (his portrait LEFT of banner); victim RIGHT; monsters/Turtle/Lord/towers never count; never pad with an unapproved kill; no repetition of kills already published.
 - Game audio only, no music. Quality law: one generation from the match, CRF 12 (highest practical quality for upload), preset slow, lanczos, audio 256k, no re-encode.
-- Cover separate image, never burned in (YouTube thumbnail; TikTok/Instagram chosen frame; Facebook picks its frame).
+- Cover merged as first frame of the video (frame 0 = cover, auto thumbnail on all platforms); cover image file also delivered separately.
 - Frame check every build: stillness scan (freezedetect, no frozen segment >=1s), frame 0 inspected (hook readable, banner visible), top panel and lower band inspected at zoom against the reference.
 - Stated limitations: font family matched to measured glyph bounds (DejaVu Sans Bold; reference font unknown); DANGER meter is intensity-based, not true HP.
 
 ## Format 4 — Highlights
 
 > **VICTIM PORTRAIT RULE (every format, confirmed by Ahmed 23 December 2026):** In the in-game kill banner, Ahmed's own hero portrait is on the **LEFT** end and the victim portrait is on the **RIGHT** end. A kill counts **only** when Ahmed's hero portrait is on the LEFT; a coloured team ring alone is not proof. Crop the victim portrait from the **RIGHT end of that kill's own banner** and place it in the panel circle beside the counter, enlarged so the victim's face **fills the whole circle edge to edge** — no background margin inside the circle. **Measure the banner's vertical centre on the actual source frame for every source** before cropping; never reuse a y-coordinate from another recording (example: the 23 December 2026 highlights source banner centre was y≈161, not y=112 — cropping at y=112 captured background above the banner). **Visually verify every crop** at zoom before building: it must show the victim hero's face, not background, scenery, HUD, or the area above/below the banner. If any crop fails this check, re-measure and re-crop; do not build or deliver with an unverified portrait.
+
+> **COVER-MERGED RULE (every format, Ahmed 23 December 2026):** The cover is merged into the video itself as its **first frame** (frame 0), so every platform's auto thumbnail IS the cover — this avoids YouTube's custom-thumbnail identity verification. This **supersedes** the old separate-cover rule (21 December 2026: cover never burned in, YouTube custom thumbnail, TikTok/Instagram chosen frame). Still also deliver the cover as a separate image file. The cover frame is a single opening frame only; gameplay/hook follows immediately after it.
 
 Approved by Ahmed 23 December 2026. Copy of Format 3 with exactly two changes: (1) NO zoom punch anywhere; (2) NO cuts at all in the gameplay — one continuous clip, only the intro card at the start and the end card at the finish are trimmed off. Everything else is identical to Format 3. Reference style: "6 Kills and No Exit | MLBB" (https://youtube.com/shorts/UO8Kb-qnjGU), watched frame-by-frame to the end. First build: highlights Format 4, 23 December 2026. Where Format 4 differs from Format 3, Format 4 governs.
 
@@ -437,6 +445,6 @@ Approved by Ahmed 23 December 2026. Copy of Format 3 with exactly two changes: (
 
 - Kill audit: only Ahmed's own hero kills count (his portrait LEFT of banner); victim RIGHT; monsters/Turtle/Lord/towers never count; never pad with an unapproved kill; no repetition of kills already published.
 - Game audio only, no music. Quality law: one generation from the match, CRF 12 (highest practical quality for upload), preset slow, lanczos, audio 256k, no re-encode.
-- Cover separate image, never burned in (YouTube thumbnail; TikTok/Instagram chosen frame; Facebook picks its frame).
+- Cover merged as first frame of the video (frame 0 = cover, auto thumbnail on all platforms); cover image file also delivered separately.
 - Frame check every build: stillness scan (freezedetect, no frozen segment >=1s), frame 0 inspected (hook readable, banner visible), top panel and lower band inspected at zoom against the reference.
 - Stated limitations: font family matched to measured glyph bounds (DejaVu Sans Bold; reference font unknown); DANGER meter is intensity-based, not true HP.
