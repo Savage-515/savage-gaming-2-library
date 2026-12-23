@@ -1,5 +1,7 @@
 # Rule 1: Framing for vertical shorts
 
+> **QUALITY LAW (all formats, Ahmed 23 December 2026): highest quality possible — CRF 0 (lossless) instead of CRF 15/17, preset slow, lanczos scaling, audio 256k, one generation from the match, no re-encode. Note the file size in every build report; CRF 0 files are much larger.**
+
 Measured from the reference short Ahmed sent: place the gameplay in a centered band 1080 pixels wide and about 955 pixels tall, with black above and below.
 
 For a 1600×720 recording, crop the source width to about 814 pixels, centered, then scale that crop to 1080×955 before placing it in the vertical frame.
@@ -55,7 +57,7 @@ This update is authoritative where it differs from older text below.
 - **Victim portraits at the top beside the counter (جنب العداد).** Row immediately left of the `NN / NN` counter, same top zone (y~158, diameter 64px, 10px gaps), one per kill in banner order, accumulating, coral ring, white flash ring on arrival. Each portrait is cropped tight from the RIGHT side of its own kill banner (our hero is on the LEFT) and enlarged so the face FILLS its circle edge to edge — no background margin inside the circle.
 - **Effects (Muse developments, approved):** animated counter punch/roll on each kill (0.30s ease-out, only the changing number moves); victim portrait flash on arrival; DANGER meter in the lower band under the social row (fight-intensity based, rises around each kill — not a true HP readout); 0.5x slow-motion ~1s on the final kill only, then back to speed; 5% zoom punch ~0.4s on each kill-banner moment without breaking framing; loop-friendly ending flowing back to the teaser fight.
 - **Ending question:** GOLD bold centered in lower band y~1610 (e.g. "WHO'S NEXT?"), appears in last ~3.5s, fully gone at least 2.3s before the final frame, gameplay still moving after it.
-- Canvas/framing, clip boundaries, kill audit, audio (game only, no music), quality law (one generation, CRF15, preset slow, lanczos, audio 256k), separate cover, and frame check below remain in force.
+- Canvas/framing, clip boundaries, kill audit, audio (game only, no music), quality law (one generation, CRF 0 lossless, preset slow, lanczos, audio 256k), separate cover, and frame check below remain in force.
 
 ### Part A — Fixed visual constants
 
@@ -229,7 +231,7 @@ The Debt's own cover content:
 #### Canvas, timing, structure
 
 - **Quality standard: highest possible quality, single generation.** The final render pulls the match recording directly. Crop, scale and frame-rate conversion all happen inside the final filter graph. No intermediate segment encodes, no second pass, no concat re-encode of earlier renders. Any build that feeds the encoder a file this pipeline already encoded is out of spec.
-- Encode spec: libx264, CRF 15, preset slow, lanczos scaling, yuv420p, 30 fps, audio AAC 256 kbps stereo. State the measured bitrate, file size and generation count in the build report.
+- Encode spec: libx264, CRF 0 (lossless, highest quality), preset slow, lanczos scaling, yuv420p, 30 fps, audio AAC 256 kbps stereo. State the measured bitrate, file size and generation count in the build report.
 - Canvas 1080x1920, 30 fps.
 - Top panel y=0-394, warm dark gradient sampled row by row from the Format 1 build, never pure black.
 - Gameplay band 1080x955 at x=0, y=395, running y 395-1350 edge to edge.
@@ -343,7 +345,7 @@ Everything else in this sheet is mechanical: a builder holding only this sheet a
 2. Build the base plate PNG: gradient from the sampled rows plus the +4 lift, lighter-blend `panel_base.png` over it, paste the two portrait circles at (345,175) and (605,175), draw the 24x5 coral dash at (528,238)-(551,242).
 3. Build the text layers: a 1080x140 layer placed at y=200 carrying the counters and the phrase line (baseline y=330 is 130 down into it), and a 1080x170 layer placed at y=1580 carrying THE DEBT card and the closing line (baseline y=1700 is 120 down into it). Both as alpha video at 30 fps, full length, one frame per output frame.
 4. Build one pulse clip per kill: 220x220 alpha frames, the scorer's circle scaled 1.00 to 1.12 and back over 10 frames, placed at (centre-110, 130), enabled for 0.33 s from that kill's time.
-5. Composite in this order: social strip, base plate PNG, text layer 1, text layer 2, the pulse clips, then the flash frames, all in the same graph that builds the cut. Encode libx264 CRF 15 preset slow, lanczos, yuv420p, 30 fps, audio from the cut at AAC 256k, in one pass from the match recording.
+5. Composite in this order: social strip, base plate PNG, text layer 1, text layer 2, the pulse clips, then the flash frames, all in the same graph that builds the cut. Encode libx264 CRF 0 (lossless) preset slow, lanczos, yuv420p, 30 fps, audio from the cut at AAC 256k, in one pass from the match recording.
 
 ### Acceptance checks - the build matches only if all of these pass
 
@@ -360,7 +362,7 @@ Everything else in this sheet is mechanical: a builder holding only this sheet a
 11. **Cards.** THE DEBT fades in at the death over 0.55 s and holds; the closing line types in after the last banner has cleared and the video ends on it with its rule expanded to 260 px.
 12. **Audio.** Game audio only, no music, no added effects.
 13. **Cover.** The cover matches `the-debt-cover-final.png` on these measurements: title line 1 ink top y=202 with the number coral #CA6059 and the words white; line 2 ink 450-512; coral rule 300x7 at 540-546; full-width rule at 558-560; band exactly 240 px at 561-801 and a real frame of this match; the hero bleeding off the left edge, the victim bleeding off the right and bottom edges; the victim a true cut-out with no pale fringe and no visible card edge; the VS legible as V and S with the fire reading second; the whole lockup including the emblem inside the frame with its bottom edge at y=1860.
-14. **Encode.** CRF 15, preset slow, lanczos, AAC 256k, and exactly one generation: the delivered file is the first and only encode of the match recording. State the generation count, measured bitrate, file size and the match source resolution in the report; a 1600x720 source is a 1.33x upscale into the 955-tall band.
+14. **Encode.** CRF 0 (lossless, highest quality), preset slow, lanczos, AAC 256k, and exactly one generation: the delivered file is the first and only encode of the match recording. State the generation count, measured bitrate, file size and the match source resolution in the report; a 1600x720 source is a 1.33x upscale into the 955-tall band.
 
 ### Method notes - reading the match
 
@@ -395,7 +397,38 @@ Approved by Ahmed 22 December 2026. Reference style: "6 Kills and No Exit | MLBB
 ### Rules that remain in force
 
 - Kill audit: only Ahmed's own hero kills count (his portrait LEFT of banner); victim RIGHT; monsters/Turtle/Lord/towers never count; never pad with an unapproved kill; no repetition of kills already published.
-- Game audio only, no music. Quality law: one generation from the match, CRF 15, preset slow, lanczos, audio 256k, no re-encode.
+- Game audio only, no music. Quality law: one generation from the match, CRF 0 (lossless, highest quality possible), preset slow, lanczos, audio 256k, no re-encode.
+- Cover separate image, never burned in (YouTube thumbnail; TikTok/Instagram chosen frame; Facebook picks its frame).
+- Frame check every build: stillness scan (freezedetect, no frozen segment >=1s), frame 0 inspected (hook readable, banner visible), top panel and lower band inspected at zoom against the reference.
+- Stated limitations: font family matched to measured glyph bounds (DejaVu Sans Bold; reference font unknown); DANGER meter is intensity-based, not true HP.
+
+## Format 4 — Highlights
+
+Approved by Ahmed 23 December 2026. Copy of Format 3 with exactly two changes: (1) NO zoom punch anywhere; (2) NO cuts at all in the gameplay — one continuous clip, only the intro card at the start and the end card at the finish are trimmed off. Everything else is identical to Format 3. Reference style: "6 Kills and No Exit | MLBB" (https://youtube.com/shorts/UO8Kb-qnjGU), watched frame-by-frame to the end. First build: highlights Format 4, 23 December 2026. Where Format 4 differs from Format 3, Format 4 governs.
+
+### Fixed style (exact reference specs)
+
+- Canvas 1080x1920. Teaser ~4.5s: gameplay y=210-1164 (1080x955), no KILL/counter panel, first kill banner visible on frame 0. Counted scene: black panel y=0-394, gameplay y=395-1349 (1080x955, center crop, lanczos), lower black band y=1350-1919.
+- Lockup/logo: SAVAGE GAMING + Mobile Legends badge extracted as the actual asset from reference frames, background keyed out — never text-rendered, redrawn, clipped, or boxed. Teaser: centered at top, orange two-line MOBILE LEGENDS badge under it. Counted: full lockup upper-left with small badge under SAVAGE, dark-red divider y=140-143 x=120-891, no visible black rectangle around it. Logo correct in EVERY scene.
+- Panel: short coral rule x=121-206 y=174-180; long coral rule x=120-890 y=345-348; coral token #D45F55. `KILL` white x=129-330 y=210-274; sequence number coral x=363-456; kill phrase uppercase pale yellow y~314. Counter `NN / NN` muted rose upper-right x=760-882 y=175-203.
+- Social row lower band y=1398-1435, extracted real brand icons (never drawn glyphs — no music-note TikTok, no outline Instagram, no plain "f"): YouTube x=284-317, TikTok x=346-379, Instagram x=408-441, Facebook x=470-503 (~34px each, 62px pitch), coral divider x=530, extracted handle `@Savagegaming.515` x=560-793 with handle wave animation in the teaser.
+
+### Effects (all approved, all required)
+
+- **Hook:** English kill count + two-word payoff, GOLD (#E8BE5A) bold ~36px centered lower band y~1624, sharp/opaque/readable on FRAME 0 (Ahmed's frame-0 rule governs over the reference's 0.35s delay), fades 1.85-2.0s, gone by 2.0s. Opens on a kill banner of Ahmed's own hero.
+- **Victim portraits:** top of panel beside the `NN / NN` counter (جنب العداد), row immediately left of counter, diameter 64px, 10px gaps, coral ring. Each portrait cropped tight from the RIGHT side of its own kill banner (our hero is on the LEFT) and enlarged so the face FILLS its circle edge to edge — no background margin, no double ring. Accumulate in banner order, never reset; white flash ring + screen flash on arrival.
+- **Animated counter:** shows the UPCOMING kill number during the approach (never rolls backward at the kill); rolls 0.30s ease-out `1-(1-p)^2`, clipped to its box, only the changing number moves, both counters roll together; then punches (scale 1.35 -> 1.0) at each kill.
+- **Number/phrase timing:** kill number and phrase typewriter in at the banner, stay ~2s, hide after ~2.2s leaving `KILL` alone. Never permanent, never instant-on.
+- **DANGER meter:** lower band under the social row, from teaser end to final frame, peaks around each kill. Fight-intensity based — NOT a true HP readout; say so honestly in every report.
+- **Slow-motion:** 0.5x for ~1s into the final kill banner only, audio tempo-matched, then back to speed.
+- **NO zoom:** no zoom punch, no zoom in/out, no scale animation on the gameplay at any point. Gameplay framing is fixed for the whole video.
+- **NO cuts:** the gameplay is one continuous, uncut clip from start to finish. The ONLY trims allowed are cutting the intro card off the head and the end card off the tail. No segment removal, no jump cuts, no reordering, no teaser replay of a later moment. Counter, portraits, DANGER meter and slow-motion still run over the continuous footage.
+- **Loop ending:** final seconds flow back toward the teaser fight; gold ending question (e.g. "WHO'S NEXT?") ~40px centered lower band in last ~3.5s, fully gone at least 2.3s before the final frame, gameplay still moving after it.
+
+### Rules that remain in force
+
+- Kill audit: only Ahmed's own hero kills count (his portrait LEFT of banner); victim RIGHT; monsters/Turtle/Lord/towers never count; never pad with an unapproved kill; no repetition of kills already published.
+- Game audio only, no music. Quality law: one generation from the match, CRF 0 (lossless, highest quality possible), preset slow, lanczos, audio 256k, no re-encode.
 - Cover separate image, never burned in (YouTube thumbnail; TikTok/Instagram chosen frame; Facebook picks its frame).
 - Frame check every build: stillness scan (freezedetect, no frozen segment >=1s), frame 0 inspected (hook readable, banner visible), top panel and lower band inspected at zoom against the reference.
 - Stated limitations: font family matched to measured glyph bounds (DejaVu Sans Bold; reference font unknown); DANGER meter is intensity-based, not true HP.
