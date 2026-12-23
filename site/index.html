@@ -551,7 +551,7 @@
 <h4>Canvas, timing, structure</h4>
 <ul>
 <li><strong>Quality standard: highest possible quality, single generation.</strong> The final render pulls the match recording directly. Crop, scale and frame-rate conversion all happen inside the final filter graph. No intermediate segment encodes, no second pass, no concat re-encode of earlier renders. Any build that feeds the encoder a file this pipeline already encoded is out of spec.</li>
-<li>Encode spec: libx264, CRF 0 (lossless, highest quality), preset slow, lanczos scaling, yuv420p, 30 fps, audio AAC 256 kbps stereo. State the measured bitrate, file size and generation count in the build report.</li>
+<li>Encode spec: libx264, CRF 12 (highest practical quality for upload), preset slow, lanczos scaling, yuv420p, 30 fps, audio AAC 256 kbps stereo. State the measured bitrate, file size and generation count in the build report.</li>
 <li>Canvas 1080x1920, 30 fps.</li>
 <li>Top panel y=0-394, warm dark gradient sampled row by row from the Format 1 build, never pure black.</li>
 <li>Gameplay band 1080x955 at x=0, y=395, running y 395-1350 edge to edge.</li>
@@ -676,7 +676,7 @@
 <li>Build the base plate PNG: gradient from the sampled rows plus the +4 lift, lighter-blend <code>panel_base.png</code> over it, paste the two portrait circles at (345,175) and (605,175), draw the 24x5 coral dash at (528,238)-(551,242).</li>
 <li>Build the text layers: a 1080x140 layer placed at y=200 carrying the counters and the phrase line (baseline y=330 is 130 down into it), and a 1080x170 layer placed at y=1580 carrying THE DEBT card and the closing line (baseline y=1700 is 120 down into it). Both as alpha video at 30 fps, full length, one frame per output frame.</li>
 <li>Build one pulse clip per kill: 220x220 alpha frames, the scorer&#x27;s circle scaled 1.00 to 1.12 and back over 10 frames, placed at (centre-110, 130), enabled for 0.33 s from that kill&#x27;s time.</li>
-<li>Composite in this order: social strip, base plate PNG, text layer 1, text layer 2, the pulse clips, then the flash frames, all in the same graph that builds the cut. Encode libx264 CRF 0 (lossless) preset slow, lanczos, yuv420p, 30 fps, audio from the cut at AAC 256k, in one pass from the match recording.</li>
+<li>Composite in this order: social strip, base plate PNG, text layer 1, text layer 2, the pulse clips, then the flash frames, all in the same graph that builds the cut. Encode libx264 CRF 12 preset slow, lanczos, yuv420p, 30 fps, audio from the cut at AAC 256k, in one pass from the match recording.</li>
 </ol>
 </div>
     <div class="format-section">
@@ -695,7 +695,7 @@
 <li><strong>Cards.</strong> THE DEBT fades in at the death over 0.55 s and holds; the closing line types in after the last banner has cleared and the video ends on it with its rule expanded to 260 px.</li>
 <li><strong>Audio.</strong> Game audio only, no music, no added effects.</li>
 <li><strong>Cover.</strong> The cover matches <code>the-debt-cover-final.png</code> on these measurements: title line 1 ink top y=202 with the number coral #CA6059 and the words white; line 2 ink 450-512; coral rule 300x7 at 540-546; full-width rule at 558-560; band exactly 240 px at 561-801 and a real frame of this match; the hero bleeding off the left edge, the victim bleeding off the right and bottom edges; the victim a true cut-out with no pale fringe and no visible card edge; the VS legible as V and S with the fire reading second; the whole lockup including the emblem inside the frame with its bottom edge at y=1860.</li>
-<li><strong>Encode.</strong> CRF 0 (lossless, highest quality), preset slow, lanczos, AAC 256k, and exactly one generation: the delivered file is the first and only encode of the match recording. State the generation count, measured bitrate, file size and the match source resolution in the report; a 1600x720 source is a 1.33x upscale into the 955-tall band.</li>
+<li><strong>Encode.</strong> CRF 12 (highest practical quality for upload), preset slow, lanczos, AAC 256k, and exactly one generation: the delivered file is the first and only encode of the match recording. State the generation count, measured bitrate, file size and the match source resolution in the report; a 1600x720 source is a 1.33x upscale into the 955-tall band.</li>
 </ol>
 </div>
     <div class="format-section">
