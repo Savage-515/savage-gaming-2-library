@@ -56,6 +56,10 @@ These rules apply to ALL formats. They live here once; each format section point
 
 > **QUESTION A/B RULE (every format, Ahmed-approved 25 December 2026, council review):** Alternate two end-question styles across consecutive videos during the measurement week — A: debate choice ("Would you chase or back off?"); B: easy rating ("Rate this play 1-10") — same pinned-comment style per video, and compare comments/new followers per style after 7 days before fixing one.
 
+> **COVER CHECK RULE (every format, Ahmed-confirmed 25 December 2026 after the 25 December video published without a designed cover):** The cover is merged into the video as frame 0 from the start of the build, never added after publishing. Before scheduling, inspect frame 0 of the actual file being scheduled on every platform: it must be the designed cover with the kill-count hook readable. A gameplay first frame is a failed build — hold it, rebuild with the merged cover, and show Ahmed before scheduling. Facebook, Instagram, and TikTok covers cannot be changed after publishing without deleting and re-uploading, so this check is the only gate.
+
+> **MONETIZATION / LONG-FORM RULE (Ahmed-approved 25 December 2026, council: Gemini/Groq/OpenRouter):** YouTube's new bar from 1 February 2027 (1,000 subscribers + 20M Shorts views/90 days or 8,000 watch hours/365 days) makes watch hours the realistic path; Shorts stay the reach and subscriber engine. After the measurement week, trial one 8-12 minute long-form video per week from a match Ahmed already recorded — English, game audio and on-screen text only, no music, no extra recording — and cut Shorts from it. Show Ahmed the video, cover, title, and description before any publishing. Measure weekly: new subscribers, comments per video, watch hours, Philippines/Indonesia/Malaysia share. If conversion stays under 0.2% after 30 days, change the title angle; if watch hours are weak after 90 days, reduce Shorts and increase long-form.
+
 ## Format 1: Kills
 
 > Shared rules apply: see "Shared rules — every format" above (conversion, targeting, pinned comment, Debt lesson, council conversion, question A/B). Do not restate them here.
