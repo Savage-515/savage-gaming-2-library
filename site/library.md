@@ -82,6 +82,8 @@ These rules apply to ALL formats. They live here once; each format section point
 
 > **DESIRE HOOK (Ahmed intake 26 December 2026):** Lead with a desired outcome tied to a relatable character, not secret information: "How Benedetta went 1v5 and walked out." / "From First Blood to Mega Kill in 13 seconds." / "The comeback every ranked player wants." Outcome first, hero as the character, kill count still first on screen.
 
+> **SAFE ZONE (Ahmed intake 26 December 2026):** Hooks, captions, counter, portraits and end question stay inside the centre safe zone. The bottom is the graveyard (platform caption/username cover it) and the right corner holds platform buttons — never put key text or graphics there, and never cover the kill banner or hero action. Check safe-zone placement in the frame check for every build.
+
 > **MONETIZATION / LONG-FORM RULE (Ahmed-approved 25 December 2026, council: Gemini/Groq/OpenRouter):** YouTube's new bar from 1 February 2027 (1,000 subscribers + 20M Shorts views/90 days or 8,000 watch hours/365 days) makes watch hours the realistic path; Shorts stay the reach and subscriber engine. After the measurement week, trial one 8-12 minute long-form video per week from a match Ahmed already recorded — English, game audio and on-screen text only, no music, no extra recording — and cut Shorts from it. Show Ahmed the video, cover, title, and description before any publishing. Measure weekly: new subscribers, comments per video, watch hours, Philippines/Indonesia/Malaysia share. If conversion stays under 0.2% after 30 days, change the title angle; if watch hours are weak after 90 days, reduce Shorts and increase long-form.
 
 ## Format 1: Kills
