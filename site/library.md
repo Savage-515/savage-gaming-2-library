@@ -88,6 +88,8 @@ These rules apply to ALL formats. They live here once; each format section point
 
 > **SOUND EFFECTS VOCABULARY (Ahmed intake 26 December 2026; effects allowed, music banned):** Rotate named clean SFX synced to beats: metallic riser into the rehook, synth hit on counter pop, dramatic whoosh on zoom punch/slash wipe, camera shutter on portrait pop, low-pass dip under the final kill then full impact. Generate or source licence-clean effects only; keep game audio primary, loudnorm, no clipping.
 
+> **DO / DON'T (Ahmed intake 26 December 2026):** Start mid-action, never with an intro greeting. Think audience, not algorithm. Trust before money. Reshare to story after 24 hours, not immediately. Never boost with money; understand why it did not work and iterate. Trial-reels-first routing is not adopted: account is not eligible yet and the sync schedule governs.
+
 > **MONETIZATION / LONG-FORM RULE (Ahmed-approved 25 December 2026, council: Gemini/Groq/OpenRouter):** YouTube's new bar from 1 February 2027 (1,000 subscribers + 20M Shorts views/90 days or 8,000 watch hours/365 days) makes watch hours the realistic path; Shorts stay the reach and subscriber engine. After the measurement week, trial one 8-12 minute long-form video per week from a match Ahmed already recorded — English, game audio and on-screen text only, no music, no extra recording — and cut Shorts from it. Show Ahmed the video, cover, title, and description before any publishing. Measure weekly: new subscribers, comments per video, watch hours, Philippines/Indonesia/Malaysia share. If conversion stays under 0.2% after 30 days, change the title angle; if watch hours are weak after 90 days, reduce Shorts and increase long-form.
 
 ## Format 1: Kills
