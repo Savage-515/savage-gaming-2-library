@@ -84,6 +84,8 @@ These rules apply to ALL formats. They live here once; each format section point
 
 > **SAFE ZONE (Ahmed intake 26 December 2026):** Hooks, captions, counter, portraits and end question stay inside the centre safe zone. The bottom is the graveyard (platform caption/username cover it) and the right corner holds platform buttons — never put key text or graphics there, and never cover the kill banner or hero action. Check safe-zone placement in the frame check for every build.
 
+> **DIAGNOSTIC (Ahmed intake 26 December 2026):** Content does not fail whole; one part fails. No views = hook/promise unclear. No comments = no tension/bold claim. No likes = not relevant. No saves = nothing useful taught. No shares = viewers do not feel seen. No followers = nothing shows what makes the channel different. Fix one row per week, not all seven. Our current row: comments/followers.
+
 > **MONETIZATION / LONG-FORM RULE (Ahmed-approved 25 December 2026, council: Gemini/Groq/OpenRouter):** YouTube's new bar from 1 February 2027 (1,000 subscribers + 20M Shorts views/90 days or 8,000 watch hours/365 days) makes watch hours the realistic path; Shorts stay the reach and subscriber engine. After the measurement week, trial one 8-12 minute long-form video per week from a match Ahmed already recorded — English, game audio and on-screen text only, no music, no extra recording — and cut Shorts from it. Show Ahmed the video, cover, title, and description before any publishing. Measure weekly: new subscribers, comments per video, watch hours, Philippines/Indonesia/Malaysia share. If conversion stays under 0.2% after 30 days, change the title angle; if watch hours are weak after 90 days, reduce Shorts and increase long-form.
 
 ## Format 1: Kills
