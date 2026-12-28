@@ -615,3 +615,37 @@ Approved by Ahmed 23 December 2026. Copy of Format 3 with exactly two changes: (
 - Cover merged as first frame of the video (frame 0 = cover, auto thumbnail on all platforms); cover image file also delivered separately.
 - Frame check every build: stillness scan (freezedetect, no frozen segment >=1s), frame 0 inspected (hook readable, banner visible), top panel and lower band inspected at zoom against the reference.
 - Stated limitations: font family matched to measured glyph bounds (DejaVu Sans Bold; reference font unknown); DANGER meter is intensity-based, not true HP.
+
+## CONFLICT DECISIONS RULE (v0.62, 28 Dec 2026 — council + Muse, Ahmed delegated execution)
+Council asked anonymised: Gemini + Groq full, Cloudflare partial, OpenRouter reply misunderstood prompt and was discounted. Decisions executed:
+1. Loop REJECTED for now; end question to last frame stays. Loop A/B trial only after 5 Jan 2027 judgement if comments target is being met.
+2. Length stays ~20-25s; 35-45s and under-10s REJECTED.
+3. Build/emblem save card TRIAL: last ~1.5s, end question stays visible above it, real build only, never invented.
+4-5. Taglish/Bahasa REJECTED; all-English law stands.
+6. Simple English governs; wordplay only if instantly clear to SEA audience.
+7. Frequency floor: 4 shorts/week + 1 weekly long-form; daily only when quality footage is ready; never promise "daily" in bio/series/links wording.
+8. Sync 16:00 Cairo stays; staggered times REJECTED; 14:30 trial only if 16:00 beats 17:00 in measurement data.
+9. Daily-volume REJECTED; quality over volume; floor in (7).
+10. Cutting shorts volume on correlation REJECTED.
+11. Regular narration REJECTED pending AI-voiceover v4 verdict; one trial only.
+12. Definitive tier lists REJECTED; question-framed, own-footage matchup honesty only.
+13. Standalone build short TRIAL as occasional series slot with real build; patch news only after in-game verification; counter education free in question form.
+14. Exaggerated/fake 1HP REJECTED permanently; HP literal only.
+15. Rank tag: dated tag only when true; no permanent rank claim on every cover.
+16. Meta-hero chasing REJECTED; Benedetta identity; other heroes only from Ahmed's own footage occasionally.
+17. MPL live/watch-party/reaction REJECTED (live deferred 50 YT subs, copyright, sync).
+18. Meme formats: visual only; song/voice-line/slang versions REJECTED (music + language rules).
+19. Zoom punch ~1.15x TRIAL on next build, Ahmed's eye decides default.
+20. Format 4: no slow-mo/ramp/transitions/zoom/cuts; slow-mo final kill only in formats that allow it.
+21. Danger meter qualitative TRIAL only, never fake-precise %, clutter check on real build.
+22. Grade numbers locked as starting point only; compare graded vs raw frame every build.
+23. One safe-zone layout, strictest platform UI wins, verify on phone.
+24. Pre-kill silence max ~0.45s, never on opening kill, no pause over 1s.
+25. Intro sting REJECTED; end-placed non-melodic sting TRIAL only.
+26. No rebrand; logo/identity frozen until 500 subs.
+27. Bio/pin/highlight drafts ADOPTED as spec; Ahmed applies IG/TikTok/FB himself; no "daily" wording.
+28. File-naming convention for new builds; do not rename existing files.
+29. Repost: ~90 days, transformed, approval first; frequent repost REJECTED.
+30. Canva free + brand-consistent only; trending templates/fonts drift REJECTED; Canva Pro paid excluded.
+31. Explicit send/save CTA REJECTED (one ask = end/pinned question; sendable moment stays implicit); hashtags widest within cap (IG max 5, other platforms max 7); guessing-game pinned TRIAL occasionally, shoutout REJECTED; video replies TRIAL when a comment deserves it; Glaxnimate/foleykit REJECTED for now (flagged code, no missing capability); TikTok Creator Center/POP REJECTED until Egypt eligibility verified free.
+Hard rules unchanged: no songs/music, no paid, sync, all-English, honest claims.
